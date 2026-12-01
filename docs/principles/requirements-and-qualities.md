@@ -6,7 +6,7 @@ How [requirements](../requirements/README.md) and [quality goals](../quality-goa
 
 **A quality is always measured on a requirement.**
 
-- A **requirement** is a business operation: Provision, Modify, Upgrade, Decommission. On its own it is pass/fail: the operation happened or it did not.
+- A **requirement** is a business operation: Provision, Modify, Upgrade, Decommission, Use. On its own it is pass/fail: the operation happened or it did not.
 - A **quality** says *how well* the operation must happen: how fast, how reliably, how securely.
 - Neither is useful alone. A quality with no operation to apply to cannot be measured; a requirement with no quality cannot be judged.
 
@@ -39,9 +39,9 @@ Every service fills this matrix. Each cell says how that quality is checked for 
 | **R2 Modify** | SLO: % of modifications that succeed | SLO: time to apply | Fitness functions, scorecard, review |
 | **R3 Upgrade** | SLO: % of upgrades that succeed | SLO: upgrade duration (e.g. ≤ 1.5 h) | Fitness functions, scorecard, review |
 | **R4 Decommission** | SLO: % of decommissions that complete, resources and data disposed | SLO: time to release | Fitness functions, scorecard, review |
-| **Running instance** | SLO: availability of what was provisioned | SLO: data-plane latency | Fitness functions, scorecard, review |
+| **R5 Use** | SLO: availability of what was provisioned | SLO: data-plane latency | Fitness functions, scorecard, review |
 
-The last row covers the instance itself once provisioned (for example, "my VM keeps running"), which consumers experience between operations.
+R5 Use covers the instance itself once provisioned (for example, "my VM keeps running"), which consumers experience between operations.
 
 ## What this means in practice
 

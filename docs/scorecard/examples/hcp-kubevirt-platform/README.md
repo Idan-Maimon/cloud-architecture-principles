@@ -11,9 +11,9 @@ Documents: [service profile](service-profile.md).
 
 | Deployment | Checks passed | Level | Failed checks |
 |---|---|---|---|
-| site-a | 27 / 32 | **Silver** | Gold: QG2.6, QG3.4, QG5.1, QG6.3, QG6.4 |
-| site-b | 26 / 32 | **Silver** | Gold: the same five, plus QG2.2 |
-| site-c | 24 / 32 | **Bronze** | Silver: QG1.4, QG2.5 · Gold: the same six as site-b |
+| site-a | 26 / 31 | **Silver** | Gold: QG2.6, QG3.4, QG5.1, QG6.3, QG6.4 |
+| site-b | 25 / 31 | **Silver** | Gold: the same five, plus QG2.2 |
+| site-c | 24 / 31 | **Bronze** | Silver: QG2.5 · Gold: the same six as site-b |
 
 **Service level: Bronze.** site-c is the weakest production deployment, so it sets the level
 ([rule 2](../../README.md#rules)), even though site-a and site-b are Silver.
@@ -21,7 +21,7 @@ Documents: [service profile](service-profile.md).
 | Risk | Count | Checks |
 |---|---|---|
 | High | 0 | All Bronze checks pass everywhere |
-| Medium | 2 | QG1.4 and QG2.5, both on site-c |
+| Medium | 1 | QG2.5 on site-c |
 | Low | 7 | Five service checks (QG2.6, QG3.4, QG5.1, QG6.3, QG6.4), plus QG2.2 on site-b and site-c |
 
 **Exception:** QG7.2 Opportunism, on all deployments, until 2027-03-31. The platform scheduler can't
@@ -33,14 +33,13 @@ yet give capacity back to its owner on demand. It counts as passed while the exc
 
 | Question | Answer |
 |---|---|
-| What blocks Silver? | Two Silver checks on site-c: a critical vulnerability open past its deadline (QG1.4), and no restore test this quarter (QG2.5) |
+| What blocks Silver? | One Silver check on site-c: no restore test this quarter (QG2.5) |
 | What blocks Gold, after Silver? | Six Gold checks. The cheapest first: exit plans for the storage and hypervisor providers (QG5.1), and a time-to-first-use test (QG6.4) |
-| Is anything urgent? | No High risk. The two Medium risks are on one deployment, with a clear fix |
+| Is anything urgent? | No High risk. The one Medium risk is on one deployment, with a clear fix |
 
 ## Next actions
 
-1. Patch the open critical vulnerability on site-c (QG1.4).
-2. Run and record a restore test on site-c (QG2.5). The service then reaches **Silver**.
-3. Write exit plan ADRs for the storage and hypervisor providers (QG5.1).
-4. Plan a zone-loss exercise for site-b and site-c (QG2.2).
-5. Before the exception expires: decide whether the scheduler change for QG7.2 is planned, or renew it.
+1. Run and record a restore test on site-c (QG2.5). The service then reaches **Silver**.
+2. Write exit plan ADRs for the storage and hypervisor providers (QG5.1).
+3. Plan a zone-loss exercise for site-b and site-c (QG2.2).
+4. Before the exception expires: decide whether the scheduler change for QG7.2 is planned, or renew it.
