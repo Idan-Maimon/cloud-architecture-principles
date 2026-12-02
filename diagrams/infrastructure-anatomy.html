@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Infrastructure Anatomy — Standardized Compute, Network &amp; Storage</title>
+<style>
+  :root { --bg:#f8fafc; --ink:#0f172a; --muted:#64748b; --line:#334155; --panel:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); display:flex; height:100vh; overflow:hidden; }
+  aside { width:330px; min-width:330px; background:var(--panel); border-right:1px solid #e2e8f0; display:flex; flex-direction:column; }
+  aside header { padding:18px 18px 10px; }
+  aside h1 { font-size:17px; margin:0 0 4px; }
+  aside p.sub { margin:0; font-size:12px; color:var(--muted); line-height:1.4; }
+  .systems { padding:6px 10px; overflow-y:auto; flex:1; }
+  .sys { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; cursor:pointer; user-select:none; border:1px solid transparent; }
+  .sys:hover { background:#f1f5f9; }
+  .sys.on { background:#f1f5f9; border-color:#cbd5e1; }
+  .dot { width:14px; height:14px; border-radius:50%; flex:none; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; }
+  .sys .name { font-size:14px; font-weight:600; }
+  .sys .organ { font-size:11px; color:var(--muted); }
+  .sys.q .dot { background:#fff !important; box-shadow:0 0 0 2px #dc2626; }
+  .controls { display:flex; gap:6px; padding:8px 18px; border-top:1px solid #e2e8f0; }
+  .controls button { flex:1; font-size:12px; padding:6px; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer; }
+  .controls button:hover { background:#f1f5f9; }
+  #detail { border-top:1px solid #e2e8f0; padding:12px 18px 16px; font-size:12.5px; line-height:1.45; max-height:42vh; overflow-y:auto; }
+  #detail h2 { font-size:14px; margin:0 0 4px; }
+  #detail .analogy { color:var(--muted); font-style:italic; margin-bottom:6px; }
+  #detail ul { margin:4px 0 6px; padding-left:18px; }
+  #detail .borg { background:#f1f5f9; border-radius:6px; padding:6px 8px; margin-top:6px; }
+  #detail .borg b { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  main { flex:1; overflow:auto; display:flex; justify-content:center; align-items:flex-start; padding:16px; }
+  svg { width:100%; max-width:1250px; height:auto; }
+  .el rect, .el path.shape { transition: opacity .2s, stroke .2s, fill .2s, filter .2s; }
+  .el text { transition: opacity .2s; pointer-events:none; }
+  .dim .el:not(.hi) { opacity:.18; }
+  .dim .arrow:not(.hi) { opacity:.12; }
+  .arrow { transition: opacity .2s; }
+  .el.hi rect.box { stroke-width:3.5; filter: drop-shadow(0 0 6px var(--hc)); }
+  .arrow.hi path { stroke-width:3; }
+  .qmark { display:none; }
+  .showq .qmark { display:block; }
+  .legend text { font-size:11px; fill:var(--muted); }
+  #tip { position:fixed; pointer-events:none; background:#0f172a; color:#fff; font-size:12px; padding:6px 9px; border-radius:6px; max-width:280px; display:none; z-index:10; line-height:1.4; }
+  #tip .tags { margin-top:3px; display:flex; flex-wrap:wrap; gap:4px; }
+  #tip .tag { font-size:10px; padding:1px 6px; border-radius:8px; color:#fff; }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Infrastructure Anatomy</h1>
+    <p class="sub">One physical view of a region. Pick a system to highlight it across the whole body. Click several to overlay them.</p>
+  </header>
+  <div class="systems" id="systems"></div>
+  <div class="controls">
+    <button id="all">Show all</button>
+    <button id="clear">Clear</button>
+  </div>
+  <div id="detail"></div>
+</aside>
+<main><svg id="svg" viewBox="0 0 1300 1190" xmlns="http://www.w3.org/2000/svg"></svg></main>
+<div id="tip"></div>
+
+<script>
+// ---------- Systems (the "body systems") ----------
+const SYSTEMS = [
+  { id:'consumption', name:'Service Consumption', organ:'Digestive system', color:'#6366f1',
+    analogy:'Takes requests in from the outside and breaks them down into resources the body can use.',
+    covers:['End customers use the Service Portal only','Department services (DNS, Domain Controllers, VM as a Service, …) consume the internal API directly','Each new service knows in advance how to consume internal resources and how to publish itself to the portal'],
+    borg:'Borg users submit jobs through a declarative job spec; higher-level frameworks (MapReduce, FlumeJava) are built on top and hide Borg from end users.' },
+  { id:'api', name:'Unified Internal API', organ:'Spinal cord', color:'#0f766e',
+    analogy:'The single trunk every signal travels through: one standard way to ask for compute, network and storage in any DC.',
+    covers:['Compute API, Network API, Storage API with the same contract in every DC','The only entry point departments use to obtain resources','Backed by the control plane in each region'],
+    borg:'Borg exposes one RPC interface to the Borgmaster for every cell; all tools (CLI, UI, frameworks) use it.' },
+  { id:'control', name:'Control Plane & Orchestration', organ:'Nervous system', color:'#0ea5e9',
+    analogy:'Senses the current state, decides, and drives the body to the desired state.',
+    covers:['MCE with the Inventory Controller places hosted clusters on zones','Orchestration (Temporal) runs long multi-step workflows','Git holds the desired state','Wingman automation','Seed bootstraps each zone'],
+    borg:'Borgmaster (replicated, Paxos) holds cell state; the scheduler assigns tasks to machines by feasibility and scoring; the Borglet is the per-machine agent.' },
+  { id:'compute', name:'Compute', organ:'Musculoskeletal system', color:'#f59e0b',
+    analogy:'The frame and the muscle: the servers and the clusters that do the actual work.',
+    covers:['Servers 1–45 across three zones','Seed rack per zone','KV Cluster per zone (KubeVirt)','Hosted Cluster spanning zones: Infra | Applications'],
+    borg:'A Borg cell is a set of machines in one cluster; jobs are spread across failure domains (machines, racks, power domains).' },
+  { id:'network', name:'Network', organ:'Circulatory system', color:'#e5484d',
+    analogy:'Carries everything between organs: the backbone is the aorta, leafs are the capillaries in each zone.',
+    covers:['Backbone connecting the region','Leaf switches per zone','Out-of-band management network','Cluster networking (CNI) — open question'],
+    borg:'Each task gets its own resources and is found by name (BNS) rather than by host address.' },
+  { id:'storage', name:'Storage', organ:'Memory & reserves', color:'#8b5cf6',
+    analogy:'Keeps state alive across restarts and moves: what the body remembers.',
+    covers:['Per-zone storage — open question','Image Repository','Git (configuration state)'],
+    borg:'Borg runs stateful services on top of distributed storage (GFS/Colossus, Bigtable) rather than local disks.' },
+  { id:'security', name:'Security', organ:'Immune system & skin', color:'#16a34a',
+    analogy:'The skin is the region boundary; the immune system finds and isolates anything that does not belong.',
+    covers:['Region boundary','Server Scanner validates hardware before use','IDM for authentication and authorization','Isolation between zones and clusters','Security principles — open question'],
+    borg:'Borg isolates tasks with Linux chroot and cgroups; external workloads (App Engine, GCE) run inside KVM VMs for stronger isolation.' },
+  { id:'identity', name:'Identity & Naming', organ:'DNA', color:'#ec4899',
+    analogy:'Every cell knows who it is and how others find it.',
+    covers:['IDM','DNS','Domain Controllers service','Naming convention (kubevirt-workflows)'],
+    borg:'Borg Name Service (BNS) writes every task\'s hostname and port into Chubby, so clients find tasks by name.' },
+  { id:'foundation', name:'Foundation Services', organ:'Endocrine system', color:'#64748b',
+    analogy:'Shared signals the whole body depends on: time, names, images.',
+    covers:['DNS','NTP — open question','Image Repository','Git'],
+    borg:'Borg depends on Chubby for naming and leader election and on a package distribution system for binaries.' },
+  { id:'observability', name:'Observability & SLOs', organ:'Senses', color:'#0891b2',
+    analogy:'Sees, hears and feels the body: the input every other system reacts to.',
+    covers:['Metrics, logs and alerts per zone (proposed)','SLO / SLA framework','Fleet dashboards'],
+    borg:'Every Borg task exposes a health-check endpoint; Sigma shows job state and Dremel/Infrastore hold usage records.' },
+  { id:'questions', name:'Open Questions', organ:'Undiagnosed', color:'#dc2626', q:true,
+    analogy:'Areas still under examination.',
+    covers:['Server management platform (UCS)','Infra clusters — where to deploy','NTP — needed? how?','Storage','Network topology + CNI','Security principles'] },
+];
+const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
+
+// ---------- Physical elements ----------
+// kind: box | bar | rack | region | zone | group | proposed
+const ZX = [185, 510, 835], ZW = 280;
+const EL = [];
+const add = (o) => EL.push(o);
+
+// consumption layers
+add({ id:'customers', label:'End customers', x:540, y:16, w:220, h:30, kind:'pill', sys:['consumption'] });
+add({ id:'portal', label:'Service Portal', sub:'self-service, AWS-console style', x:400, y:62, w:500, h:46, kind:'box', sys:['consumption'] });
+const svcs = [['DNS',['consumption','identity','foundation']],['Domain Controllers',['consumption','identity']],['VM as a Service',['consumption','compute']],['+ new services',['consumption']]];
+svcs.forEach(([n,s],i) => add({ id:'svc'+i, label:n, x:250+i*205, y:138, w:185, h:42, kind: i===3?'proposed':'box', sys:s }));
+add({ id:'svcgroup', label:'Department services', x:235, y:126, w:830, h:66, kind:'group', sys:['consumption'], labelPos:'left' });
+add({ id:'apibar', label:'Unified Internal API', x:235, y:214, w:830, h:66, kind:'group', sys:['api'], labelPos:'left' });
+['Compute API','Network API','Storage API'].forEach((n,i) => add({ id:'api'+i, label:n, x:255+i*270, y:226, w:250, h:42, kind:'box', sys:['api', ['compute','network','storage'][i]] }));
+
+// region
+add({ id:'region', label:'Region', x:150, y:305, w:1000, h:615, kind:'region', sys:['security'] });
+add({ id:'backbone', label:'Backbone', x:450, y:325, w:400, h:42, kind:'box', sys:['network'], q:'Network topology' });
+
+ZX.forEach((x,i) => {
+  const z = 'ABC'[i], s0 = i*15+1;
+  add({ id:'zone'+z, label:'Zone-'+z, sub:`Servers ${s0}–${s0+14}`, x, y:410, w:ZW, h:495, kind:'zone', sys:['compute'] });
+  add({ id:'leaf'+z, label:'Leaf switches', x:x+20, y:466, w:ZW-40, h:34, kind:'box', sys:['network'], q:'Network topology + CNI' });
+  add({ id:'oob'+z, label:'OOB mgmt (UCS?)', x:x+20, y:508, w:ZW-40, h:30, kind:'box', sys:['network','control','security'], q:'Server management platform' });
+  add({ id:'stor'+z, label:'Zone storage', x:x+20, y:660, w:115, h:36, kind:'proposed', sys:['storage'], q:'Storage' });
+  add({ id:'obs'+z, label:'Metrics agent', x:x+145, y:660, w:115, h:36, kind:'proposed', sys:['observability'] });
+  add({ id:'kv'+z, label:'KV Cluster', x:x+50, y:712, w:ZW-100, h:40, kind:'box', sys:['compute','control'] });
+  add({ id:'seed'+z, label:'Seed', x:x+65, y:794, w:ZW-130, h:94, kind:'rack', sys:['compute','control'] });
+});
+// spanning layers across zones
+add({ id:'hosted', label:'Hosted Cluster: Infra | Applications', x:205, y:552, w:890, h:38, kind:'bar', sys:['compute','consumption'], q:'Infra clusters — where to deploy', accent:'#1d4ed8' });
+add({ id:'mce', label:'MCE  ·  Inventory Controller', x:205, y:606, w:890, h:38, kind:'bar', sys:['control','compute'] });
+
+// shared services
+add({ id:'shared', label:'Shared services', x:260, y:975, w:560, h:200, kind:'group', sys:['foundation'], dashed:true, labelPos:'top' });
+const shared = [
+  ['DNS',['foundation','identity','network']],['NTP ?',['foundation'],'NTP — needed? how?'],
+  ['IDM',['identity','security']],['Git',['control','storage','foundation']],
+  ['Image Repository',['storage','foundation']],['Orchestration (Temporal)',['control']],
+  ['Server Scanner',['security','compute']],['Wingman',['control']],
+];
+shared.forEach(([n,s,q],i) => add({ id:'sh'+i, label:n, x:280+(i%2)*270, y:1003+Math.floor(i/2)*42, w:250, h:34, kind:'box', sys:s, q }));
+add({ id:'obsstack', label:'Observability stack', sub:'metrics · logs · alerts · SLOs', x:850, y:975, w:240, h:96, kind:'proposed', sys:['observability'] });
+add({ id:'sla', label:'SLA framework', x:850, y:1085, w:240, h:40, kind:'proposed', sys:['observability'] });
+
+// ---------- Arrows ----------
+const ARROWS = [
+  { d:'M650 46 L650 62', sys:['consumption'] },
+  { d:'M650 108 L650 126', sys:['consumption'] },
+  { d:'M650 192 L650 214', sys:['consumption','api'] },
+  { d:'M650 280 L650 325', sys:['api','control'] },
+  { d:'M450 346 L325 346 L325 410', sys:['network'] },
+  { d:'M650 367 L650 410', sys:['network'] },
+  { d:'M850 346 L975 346 L975 410', sys:['network'] },
+  ...ZX.map(x => ({ d:`M${x+140} 794 L${x+140} 752`, sys:['compute','control'] })),
+  { d:'M650 606 L650 590', sys:['control'] },
+  { d:`M${ZX[0]+140} 905 L${ZX[0]+140} 940 L540 940 L540 975`, sys:['foundation','network'] },
+  { d:`M${ZX[1]+140} 905 L${ZX[1]+140} 975`, sys:['foundation','network'] },
+  { d:`M${ZX[2]+140} 905 L${ZX[2]+140} 940 L760 940 L760 975`, sys:['foundation','network'] },
+  { d:'M1095 920 L1095 940 L970 940 L970 975', sys:['observability'], dashed:true },
+];
+
+// ---------- Render ----------
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('svg');
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent||svg).appendChild(e); return e; };
+
+const defs = mk('defs', {});
+const marker = mk('marker', { id:'ah', viewBox:'0 0 10 10', refX:'9', refY:'5', markerWidth:'7', markerHeight:'7', orient:'auto-start-reverse' }, defs);
+mk('path', { d:'M0,0 L10,5 L0,10 z', fill:'#334155' }, marker);
+
+const order = ['region','zone','group','bar','box','pill','proposed','rack'];
+const layerOf = k => order.indexOf(k);
+const gEls = mk('g', {}), gArrows = mk('g', {});
+svg.insertBefore(gArrows, null);
+
+[...EL].sort((a,b) => layerOf(a.kind) - layerOf(b.kind)).forEach(e => {
+  const g = mk('g', { class:'el', 'data-id':e.id }, gEls);
+  e.g = g;
+  const r = { region:22, zone:18, group:12, bar:10, box:8, pill:15, proposed:8, rack:8 }[e.kind];
+  const fill = { region:'#ffffff', zone:'#fbfdff', group:'#f8fafc', bar:'#eef2ff', box:'#ffffff', pill:'#f1f5f9', proposed:'#ffffff', rack:'#f8fafc' }[e.kind];
+  const rect = mk('rect', { class:'box', x:e.x, y:e.y, width:e.w, height:e.h, rx:r, fill, stroke:'#334155', 'stroke-width': e.kind==='region'?2.5:1.6 }, g);
+  if (e.kind==='proposed' || e.dashed) rect.setAttribute('stroke-dasharray', e.kind==='proposed' ? '3 4' : '8 6');
+  e.rect = rect;
+  if (e.kind === 'rack') {
+    for (let i=0;i<3;i++) mk('rect', { x:e.x+14, y:e.y+10+i*18, width:e.w-28, height:13, rx:3, fill:'#fff', stroke:'#475569', 'stroke-width':1.2 }, g);
+    mk('text', { x:e.x+e.w/2, y:e.y+e.h-10, 'text-anchor':'middle', 'font-size':15, 'font-weight':600, fill:'#0f172a' }, g).textContent = e.label;
+  } else if (e.kind === 'region') {
+    mk('text', { x:e.x+22, y:e.y+32, 'font-size':20, 'font-weight':700, fill:'#0f172a' }, g).textContent = e.label;
+  } else if (e.kind === 'zone') {
+    mk('text', { x:e.x+e.w/2, y:e.y+28, 'text-anchor':'middle', 'font-size':18, 'font-weight':700, fill:'#0f172a' }, g).textContent = e.label;
+    mk('text', { x:e.x+e.w/2, y:e.y+47, 'text-anchor':'middle', 'font-size':13, fill:'#475569' }, g).textContent = e.sub;
+  } else if (e.kind === 'group') {
+    const t = mk('text', { 'font-size':12, 'font-weight':600, fill:'#64748b', 'letter-spacing':'.05em' }, g);
+    if (e.labelPos === 'top') { t.setAttribute('x', e.x+14); t.setAttribute('y', e.y+18); }
+    else { t.setAttribute('x', e.x-10); t.setAttribute('y', e.y+e.h/2+4); t.setAttribute('text-anchor','end'); }
+    t.textContent = e.label.toUpperCase();
+  } else {
+    const cy = e.y + e.h/2 + (e.sub ? -3 : 5);
+    mk('text', { x:e.x+e.w/2, y:cy, 'text-anchor':'middle', 'font-size': e.kind==='bar'?15:13.5, 'font-weight': e.kind==='bar'?600:500, fill: e.accent || '#0f172a' }, g).textContent = e.label;
+    if (e.sub) mk('text', { x:e.x+e.w/2, y:cy+16, 'text-anchor':'middle', 'font-size':11, fill:'#64748b' }, g).textContent = e.sub;
+  }
+  if (e.q) {
+    const qx = e.x + e.w - 4, qy = e.y + 4;
+    const q = mk('g', { class:'qmark' }, g);
+    mk('circle', { cx:qx, cy:qy, r:10, fill:'#dc2626', stroke:'#fff', 'stroke-width':2 }, q);
+    mk('text', { x:qx, y:qy+4.5, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill:'#fff' }, q).textContent = '?';
+  }
+});
+svg.appendChild(gArrows); // arrows over boxes for visibility of short connectors
+ARROWS.forEach(a => {
+  const g = mk('g', { class:'arrow' }, gArrows);
+  a.g = g;
+  const p = mk('path', { d:a.d, fill:'none', stroke:'#334155', 'stroke-width':1.8, 'marker-end':'url(#ah)' }, g);
+  if (a.dashed) p.setAttribute('stroke-dasharray', '6 5');
+  a.p = p;
+});
+
+// legend
+const lg = mk('g', { class:'legend' });
+mk('rect', { x:20, y:1060, width:28, height:18, rx:4, fill:'#fff', stroke:'#334155', 'stroke-width':1.6 }, lg);
+mk('text', { x:56, y:1073 }, lg).textContent = 'In the scaffold';
+mk('rect', { x:20, y:1088, width:28, height:18, rx:4, fill:'#fff', stroke:'#334155', 'stroke-width':1.6, 'stroke-dasharray':'3 4' }, lg);
+mk('text', { x:56, y:1101 }, lg).textContent = 'Proposed addition';
+mk('circle', { cx:34, cy:1125, r:9, fill:'#dc2626' }, lg);
+mk('text', { x:34, y:1129, 'text-anchor':'middle', 'font-size':12, 'font-weight':700, fill:'#fff', style:'fill:#fff' }, lg).textContent = '?';
+mk('text', { x:56, y:1129 }, lg).textContent = 'Open question';
+
+// ---------- Panel ----------
+const active = new Set();
+const list = document.getElementById('systems');
+SYSTEMS.forEach(s => {
+  const d = document.createElement('div');
+  d.className = 'sys' + (s.q ? ' q' : '');
+  d.dataset.id = s.id;
+  d.innerHTML = `<span class="dot" style="background:${s.color}"></span><div><div class="name">${s.name}</div><div class="organ">${s.organ}</div></div>`;
+  d.onclick = () => { active.has(s.id) ? active.delete(s.id) : active.add(s.id); update(s.id); };
+  d.onmouseenter = () => showDetail(s.id);
+  list.appendChild(d);
+});
+document.getElementById('all').onclick = () => { SYSTEMS.forEach(s => !s.q && active.add(s.id)); update(); };
+document.getElementById('clear').onclick = () => { active.clear(); update(); };
+
+function showDetail(id) {
+  const s = SYS[id], el = document.getElementById('detail');
+  if (!s) { el.innerHTML = '<div class="analogy">Hover or select a system to see what it covers. Hover any box in the diagram to see which systems it belongs to.</div>'; return; }
+  el.innerHTML = `<h2 style="color:${s.color}">${s.name}</h2><div class="analogy">${s.organ} — ${s.analogy}</div>
+    <ul>${s.covers.map(c => `<li>${c}</li>`).join('')}</ul>
+    ${s.borg ? `<div class="borg"><b>Borg parallel</b><br>${s.borg}</div>` : ''}`;
+}
+
+function update(lastId) {
+  const sysOn = [...active].filter(id => !SYS[id].q);
+  const qOn = active.has('questions');
+  svg.classList.toggle('dim', sysOn.length > 0 || qOn);
+  svg.classList.toggle('showq', qOn);
+  document.querySelectorAll('.sys').forEach(d => d.classList.toggle('on', active.has(d.dataset.id)));
+  EL.forEach(e => {
+    const hit = sysOn.filter(id => e.sys.includes(id));
+    const on = hit.length > 0 || (qOn && e.q);
+    e.g.classList.toggle('hi', on);
+    const c = hit.length ? SYS[hit[hit.length-1]].color : (qOn && e.q ? '#dc2626' : null);
+    e.rect.setAttribute('stroke', c || '#334155');
+    e.g.style.setProperty('--hc', c || 'transparent');
+    if (c && !['region','zone','group'].includes(e.kind)) e.rect.setAttribute('fill', c + '18'); else e.rect.removeAttribute('fill-hl');
+    if (!c) e.rect.setAttribute('fill', { region:'#ffffff', zone:'#fbfdff', group:'#f8fafc', bar:'#eef2ff', box:'#ffffff', pill:'#f1f5f9', proposed:'#ffffff', rack:'#f8fafc' }[e.kind]);
+  });
+  ARROWS.forEach(a => {
+    const hit = sysOn.filter(id => a.sys.includes(id));
+    a.g.classList.toggle('hi', hit.length > 0);
+    const c = hit.length ? SYS[hit[hit.length-1]].color : '#334155';
+    a.p.setAttribute('stroke', c);
+  });
+  showDetail(lastId && active.has(lastId) ? lastId : [...active].pop());
+}
+
+// tooltip
+const tip = document.getElementById('tip');
+EL.forEach(e => {
+  e.g.addEventListener('mousemove', ev => {
+    ev.stopPropagation();
+    tip.style.display = 'block';
+    tip.style.left = (ev.clientX + 14) + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.innerHTML = `<b>${e.label}</b>${e.kind==='proposed' ? ' <i>(proposed)</i>' : ''}${e.q ? `<br><span style="color:#fca5a5">Open question: ${e.q}</span>` : ''}
+      <div class="tags">${e.sys.map(id => `<span class="tag" style="background:${SYS[id].color}">${SYS[id].name}</span>`).join('')}</div>`;
+  });
+  e.g.addEventListener('mouseleave', () => tip.style.display = 'none');
+});
+showDetail();
+// preselect systems from the URL, e.g. infrastructure-anatomy.html#network,questions
+location.hash.slice(1).split(',').filter(id => SYS[id]).forEach(id => active.add(id));
+if (active.size) update();
+</script>
+</body>
+</html>
