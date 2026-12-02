@@ -6,6 +6,8 @@ Principles, quality goals and design guidance for how services and infrastructur
 
 🎤 **[View the presentation](https://idan-maimon.github.io/cloud-architecture-principles/presentations/)** — opens in the browser
 
+🗺️ **[View the infrastructure anatomy diagram](https://idan-maimon.github.io/cloud-architecture-principles/diagrams/infrastructure-anatomy.html)** — opens in the browser
+
 ## Contents
 
 | Area | Path | Purpose |
