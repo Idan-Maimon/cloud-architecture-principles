@@ -36,7 +36,11 @@
             text-align: left; border-top: 6px solid var(--accent); }
     .card h3 { font-size: 1.15em; margin: 0 0 0.3em; color: var(--accent); text-transform: none; }
     .card p { margin: 0.25em 0; }
-    .card.navy { border-top-color: var(--navy); } .card.navy h3 { color: var(--navy); }
+    .cards.info .card { font-size: 0.6em; padding: 0.45em 0.7em; }
+    .cards.info .card h3 { font-size: 1.2em; margin-bottom: 0.2em; }
+    .card.src.aws { border-top-color: var(--warn); } .card.src.aws h3 { color: var(--warn); }
+    .card.src.gcp { border-top-color: var(--good); } .card.src.gcp h3 { color: var(--good); }
+    .card.src.other { border-top-color: var(--navy); } .card.src.other h3 { color: var(--navy); }
 
     /* quality goal slides */
     .qg-head { display: flex; align-items: center; gap: 0.5em; margin-bottom: 0.4em; }
@@ -64,29 +68,38 @@
     .box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
     .lane { stroke: var(--line); stroke-width: 2; }
 
-    /* requirements slide */
-    .life { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
-    .life-stage { position: relative; height: 170px; width: 100%; display: flex; align-items: center; justify-content: center; }
-    .inst { width: 170px; height: 100px; border-radius: 14px; background: var(--accent); color: #fff; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; font-weight: 700; font-size: 0.7em; position: relative; }
-    .inst .ver { position: absolute; top: 6px; right: 10px; font-size: 0.7em; font-weight: 600; opacity: 0.9; }
-    .inst .ver.v2 { opacity: 0; }
-    .status { position: relative; height: 1.2em; width: 100%; font-size: 0.6em; color: var(--muted); }
-    .status span { position: absolute; left: 0; right: 0; opacity: 0; }
-    .reqs { display: flex; gap: 0.5em; justify-content: center; }
-    .req { font-size: 0.56em; padding: 0.45em 0.9em; border-radius: 10px; background: var(--accent-soft); color: var(--navy); min-width: 8.5em; text-align: center; }
-    .req b { display: block; font-size: 1.3em; }
+    /* why slide: cartoon conversations, → shows the next one */
+    .talk { width: 1080px; height: 520px; display: block; margin: 0 auto; }
+    .talk text { font-family: "Source Sans Pro", Helvetica, sans-serif; }
+    .talk .say { font-size: 26px; font-weight: 600; fill: #12324f; }
+    .talk .who { font-size: 18px; font-weight: 700; fill: #5f6b7a; }
+    .talk .hot { fill: #c62828; font-weight: 700; }
+    .talk .cool { fill: #1f5fae; font-weight: 700; }
+    .talk .ex { display: none; }
+    .talk .ex.active { display: inline; }
+    .talk .b1, .talk .b2, .talk .b3 { opacity: 0; transform-box: fill-box; }
+    .talk .b1 { transform-origin: 10% 100%; } .talk .b2 { transform-origin: 90% 100%; } .talk .b3 { transform-origin: center; }
+    .reveal section.present .talk .ex.active .b1 { animation: pop 0.5s ease 0.3s both; }
+    .reveal section.present .talk .ex.active .b2 { animation: pop 0.5s ease 1.8s both; }
+    .reveal section.present .talk .ex.active .b3 { animation: pop 0.5s ease 3.0s both; }
+    .talk .dot { fill: #dfe5ee; transition: fill .3s; } .talk .dot.on { fill: #1f5fae; }
+    .talk .cust, .talk .eng { transform-box: fill-box; transform-origin: bottom; }
+    .reveal section.present .talk.talking .cust { animation: bob 0.3s ease-in-out 0.3s 2 alternate; }
+    .reveal section.present .talk.talking .eng { animation: bob 0.3s ease-in-out 1.8s 2 alternate; }
+    @keyframes bob { from { transform: none } to { transform: translateY(-8px) } }
+    .talk-driver { display: none; }
 
-    /* stimulus -> response -> measure */
-    .srm { display: flex; align-items: stretch; gap: 0.4em; justify-content: center; margin-top: 0.4em; }
-    .srm .s { flex: 1; border-radius: 12px; padding: 0.5em 0.6em; font-size: 0.66em; text-align: left; background: var(--accent-soft); }
-    .srm .s h4 { margin: 0 0 0.3em; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .srm .arrow { align-self: center; color: var(--accent); font-size: 1em; }
-    .timer { height: 14px; background: #fff; border-radius: 7px; margin-top: 0.5em; overflow: hidden; position: relative; }
-    .timer i { display: block; height: 100%; width: 0; background: var(--good); border-radius: 7px; }
-    .timer em { position: absolute; left: 75%; top: -3px; bottom: -3px; width: 2px; background: var(--navy); }
-    .srm .fragment.visible .timer i { animation: fillTo 2.5s ease-out forwards; }
-    @keyframes fillTo { to { width: 62%; } }
+    /* requirements and qualities slide */
+    .rq-sentence { font-size: 0.74em; color: var(--navy); margin: 0 0 0.35em; }
+    .rq-scene { background: #f7f9fc; border-radius: 16px; padding: 6px 10px; }
+    .rq-scene svg { display: block; width: 1160px; height: 380px; }
+    .rq-scene text { font-family: "Source Sans Pro", Helvetica, sans-serif; }
+    .rq-cap { font-size: 17px; font-weight: 600; fill: var(--navy); opacity: 0; }
+    .rq-chips { display: flex; gap: 0.35em; justify-content: center; margin-top: 0.45em; }
+    .rq-chip { font-size: 0.5em; padding: 0.35em 0.8em; border-radius: 10px; background: var(--accent-soft); color: var(--navy); }
+    .rq-chip b { margin-right: 0.3em; }
+    .rq-chip.q { background: var(--good-soft); color: var(--good); }
+    .rq-sep { width: 1px; background: var(--line); margin: 0 0.4em; }
 
     /* overview grid */
     .qgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45em; }
@@ -94,7 +107,6 @@
     .qcell b { display: block; color: var(--accent); font-size: 0.85em; }
     .qcell span { font-size: 1.25em; font-weight: 700; color: var(--navy); }
     .qcell.run { background: var(--good-soft); } .qcell.run b { color: var(--good); }
-    .qcell.rev { background: #fff; border: 2px dashed var(--line); }
     .qcell em { display: block; font-style: normal; font-size: 0.8em; color: var(--muted); margin-top: 0.2em; }
     .reveal section.present .qcell { animation: pop 0.5s ease both; }
     .reveal section.present .qcell:nth-child(2) { animation-delay: .08s } .reveal section.present .qcell:nth-child(3) { animation-delay: .16s }
@@ -103,47 +115,75 @@
     .reveal section.present .qcell:nth-child(8) { animation-delay: .56s }
     @keyframes pop { from { opacity: 0; transform: scale(0.7) translateY(10px); } to { opacity: 1; transform: none; } }
 
-    /* principles */
-    .plist { text-align: left; font-size: 0.7em; margin: 0 auto; width: 88%; }
-    .plist li { margin: 0.35em 0; }
-    .plist .draft { color: var(--muted); }
 
     /* scorecard stairs */
     .stairs-wrap { display: flex; gap: 0.8em; align-items: center; }
     .rules { flex: 1; text-align: left; font-size: 0.64em; }
     .rules li { margin: 0.45em 0; }
+    .steps-col { flex: 1; text-align: left; }
+    .steps-top { font-size: 0.66em; text-align: left; width: 92%; margin: 0 auto 0.5em; }
+    .steps-top li { margin: 0.25em 0; }
+    .lvl-table { font-size: 0.56em; border-collapse: collapse; width: 100%; margin: 0; }
+    .lvl-table th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--line); padding: 0.25em 0.5em; }
+    .lvl-table td { border-bottom: 1px solid #dfe5ee; padding: 0.3em 0.5em; vertical-align: top; }
+    .lvl-table td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .lvl-table i { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 3px; margin-right: 0.4em; vertical-align: -0.05em; }
 
     /* ---------- animations (run while the slide is shown) ---------- */
-    /* requirements lifecycle, 12s */
-    .reveal section.present .inst { animation: life 12s ease-in-out infinite; }
-    @keyframes life {
-      0% { transform: scale(0); opacity: 0; } 8% { transform: scale(1); opacity: 1; }
-      22% { transform: scale(1.06); } 29% { transform: scale(1); } 36% { transform: scale(1.06); } 40% { transform: scale(1); }
-      48%, 75% { transform: scale(1.45, 1); opacity: 1; } 86%, 100% { transform: scale(0.2); opacity: 0; } }
-    .reveal section.present .inst .v1 { animation: v1 12s infinite; }
-    .reveal section.present .inst .v2 { animation: v2 12s infinite; }
-    @keyframes v1 { 0%, 58% { opacity: .9 } 62%, 100% { opacity: 0 } }
-    @keyframes v2 { 0%, 58% { opacity: 0 } 62%, 100% { opacity: .9 } }
-    .reveal section.present .status span:nth-child(1) { animation: st1 12s infinite; }
-    .reveal section.present .status span:nth-child(2) { animation: st2 12s infinite; }
-    .reveal section.present .status span:nth-child(3) { animation: st3 12s infinite; }
-    .reveal section.present .status span:nth-child(4) { animation: st4 12s infinite; }
-    .reveal section.present .status span:nth-child(5) { animation: st5 12s infinite; }
-    @keyframes st1 { 0%, 13% { opacity: 1 } 15%, 100% { opacity: 0 } }
-    @keyframes st2 { 0%, 14% { opacity: 0 } 16%, 40% { opacity: 1 } 42%, 100% { opacity: 0 } }
-    @keyframes st3 { 0%, 41% { opacity: 0 } 43%, 55% { opacity: 1 } 57%, 100% { opacity: 0 } }
-    @keyframes st4 { 0%, 56% { opacity: 0 } 58%, 74% { opacity: 1 } 76%, 100% { opacity: 0 } }
-    @keyframes st5 { 0%, 75% { opacity: 0 } 77%, 95% { opacity: 1 } 97%, 100% { opacity: 0 } }
-    .reveal section.present .req.r1 { animation: hl1 12s infinite; }
-    .reveal section.present .req.r5 { animation: hl5 12s infinite; }
-    .reveal section.present .req.r2 { animation: hl2 12s infinite; }
-    .reveal section.present .req.r3 { animation: hl3 12s infinite; }
-    .reveal section.present .req.r4 { animation: hl4 12s infinite; }
-    @keyframes hl1 { 0%, 13% { background: var(--accent); color: #fff } 15%, 100% { background: var(--accent-soft); color: var(--navy) } }
-    @keyframes hl5 { 0%, 14% { background: var(--accent-soft); color: var(--navy) } 16%, 75% { background: var(--accent); color: #fff } 77%, 100% { background: var(--accent-soft); color: var(--navy) } }
-    @keyframes hl2 { 0%, 41% { background: var(--accent-soft); color: var(--navy) } 43%, 55% { background: var(--navy); color: #fff } 57%, 100% { background: var(--accent-soft); color: var(--navy) } }
-    @keyframes hl3 { 0%, 56% { background: var(--accent-soft); color: var(--navy) } 58%, 74% { background: var(--navy); color: #fff } 76%, 100% { background: var(--accent-soft); color: var(--navy) } }
-    @keyframes hl4 { 0%, 75% { background: var(--accent-soft); color: var(--navy) } 77%, 95% { background: var(--accent); color: #fff } 97%, 100% { background: var(--accent-soft); color: var(--navy) } }
+    /* requirements and qualities, 16s: anonymous blocked, authorized provisions, use, zone B fails */
+    .rq-dot { fill: var(--accent); offset-rotate: 0deg; opacity: 0; }
+    .rq-anon-dot { fill: #9aa6b5; offset-path: path('M124,100 L322,178'); }
+    .rq-prov-dot { offset-path: path('M124,280 L355,195 L700,190'); }
+    .rq-ua { offset-path: path('M124,280 L355,195 L700,75'); }
+    .rq-ub { offset-path: path('M124,280 L355,195 L700,190'); }
+    .rq-uc { offset-path: path('M124,280 L355,195 L700,305'); }
+    .reveal section.present .rq-anon-dot { animation: rqAnon 16s linear infinite; }
+    @keyframes rqAnon { 0%, 3% { offset-distance: 0%; opacity: 0 } 4% { opacity: 1 } 13% { offset-distance: 100%; opacity: 1 } 20%, 100% { offset-distance: 100%; opacity: 0 } }
+    .reveal section.present .rq-prov-dot { animation: rqProv 16s linear infinite; }
+    @keyframes rqProv { 0%, 24% { offset-distance: 0%; opacity: 0 } 25% { opacity: 1 } 37% { offset-distance: 100%; opacity: 1 } 38%, 100% { offset-distance: 100%; opacity: 0 } }
+    .reveal section.present .rq-ua { animation: rqMove 1.6s linear infinite, rqUse 16s step-end infinite; }
+    .reveal section.present .rq-ub { animation: rqMove 1.6s linear infinite, rqUseB 16s step-end infinite; }
+    .reveal section.present .rq-uc { animation: rqMove 1.6s linear infinite, rqUse 16s step-end infinite; }
+    .reveal section.present .rq-ua.x, .reveal section.present .rq-uc.x { animation: rqMove 1.6s linear infinite, rqFail 16s step-end infinite; }
+    .reveal section.present .rq-d2 { animation-delay: .8s, 0s; }
+    .reveal section.present .rq-d1 { animation-delay: .4s, 0s; }
+    .reveal section.present .rq-d3 { animation-delay: 1.2s, 0s; }
+    @keyframes rqMove { from { offset-distance: 0% } to { offset-distance: 100% } }
+    @keyframes rqUse  { 0% { opacity: 0 } 44% { opacity: 1 } 96% { opacity: 0 } }
+    @keyframes rqUseB { 0% { opacity: 0 } 44% { opacity: 1 } 64% { opacity: 0 } }
+    @keyframes rqFail { 0% { opacity: 0 } 64% { opacity: 1 } 96% { opacity: 0 } }
+    .rq-block { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .reveal section.present .rq-block { animation: rqBlock 16s infinite; }
+    .reveal section.present .rq-block.b2 { animation-delay: .25s; }
+    .reveal section.present .rq-block.b3 { animation-delay: .5s; }
+    @keyframes rqBlock { 0%, 37% { opacity: 0; transform: scale(0.3) } 40%, 95% { opacity: 1; transform: scale(1) } 98%, 100% { opacity: 0; transform: scale(1) } }
+    .reveal section.present .rq-blockb rect { animation: rqBlockB 16s infinite; }
+    @keyframes rqBlockB { 0%, 63% { fill: var(--accent) } 65%, 100% { fill: var(--bad) } }
+    .reveal section.present .rq-zoneb { animation: rqZone 16s infinite; }
+    @keyframes rqZone { 0%, 63% { fill: var(--accent-soft); stroke: var(--accent) } 65%, 95% { fill: var(--bad-soft); stroke: var(--bad) } 98%, 100% { fill: var(--accent-soft); stroke: var(--accent) } }
+    .rq-show { opacity: 0; }
+    .reveal section.present .rq-allowed { animation: rqW2 16s infinite; }
+    .reveal section.present .rq-failed  { animation: rqW4 16s infinite; }
+    .reveal section.present .rq-fine    { animation: rqW4b 16s infinite; }
+    @keyframes rqW2 { 0%, 30% { opacity: 0 } 31%, 42% { opacity: 1 } 44%, 100% { opacity: 0 } }
+    @keyframes rqW4 { 0%, 63% { opacity: 0 } 65%, 95% { opacity: 1 } 97%, 100% { opacity: 0 } }
+    @keyframes rqW4b { 0%, 66% { opacity: 0 } 68%, 95% { opacity: 1 } 97%, 100% { opacity: 0 } }
+    .reveal section.present .rq-c1 { animation: rqC1 16s infinite; }
+    .reveal section.present .rq-c2 { animation: rqC2 16s infinite; }
+    .reveal section.present .rq-c3 { animation: rqC3 16s infinite; }
+    .reveal section.present .rq-c4 { animation: rqC4 16s infinite; }
+    @keyframes rqC1 { 0%, 22% { opacity: 1 } 24%, 100% { opacity: 0 } }
+    @keyframes rqC2 { 0%, 23% { opacity: 0 } 25%, 42% { opacity: 1 } 44%, 100% { opacity: 0 } }
+    @keyframes rqC3 { 0%, 43% { opacity: 0 } 45%, 62% { opacity: 1 } 64%, 100% { opacity: 0 } }
+    @keyframes rqC4 { 0%, 63% { opacity: 0 } 65%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    .reveal section.present .rq-chip.r1, .reveal section.present .rq-chip.q1 { animation: rqHiProv 16s infinite; }
+    .reveal section.present .rq-chip.r5 { animation: rqHiUse 16s infinite; }
+    .reveal section.present .rq-chip.q2 { animation: rqHiFail 16s infinite; }
+    @keyframes rqHiProv { 0%, 42% { background: var(--accent); color: #fff } 44%, 100% { background: var(--accent-soft); color: var(--navy) } }
+    @keyframes rqHiUse  { 0%, 43% { background: var(--accent-soft); color: var(--navy) } 45%, 96% { background: var(--accent); color: #fff } 98%, 100% { background: var(--accent-soft); color: var(--navy) } }
+    @keyframes rqHiFail { 0%, 63% { background: var(--good-soft); color: var(--good) } 65%, 96% { background: var(--good); color: #fff } 98%, 100% { background: var(--good-soft); color: var(--good) } }
+    .reveal section.present .rq-chip.q1 { animation-name: rqHiProvQ; }
+    @keyframes rqHiProvQ { 0%, 42% { background: var(--good); color: #fff } 44%, 100% { background: var(--good-soft); color: var(--good) } }
 
     /* QG1 zero trust, 6s */
     .reveal section.present .q1-pass { animation: q1pass 6s linear infinite both; }
@@ -296,6 +336,7 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal section * { animation: none !important; }
       .q1-ok, .q6-inst, .q6-ready, .q6-v2, .sc-l1, .sc-l2, .sc-l3 { opacity: 1; }
+      .talk .b1, .talk .b2, .talk .b3, .rq-c1, .rq-block { opacity: 1; }
     }
   </style>
 </head>
@@ -315,85 +356,130 @@
   </section>
 
   <!-- 2. Why -->
-  <section>
-    <h2>Why</h2>
-    <div class="cards">
-      <div class="card"><h3>One language</h3><p>Every team describes service quality the same way: the same requirements, the same eight quality goals.</p></div>
-      <div class="card"><h3>Checkable</h3><p>Every quality goal is written as scenarios with a measure, so it can be checked instead of debated.</p></div>
-      <div class="card"><h3>Ready to scale</h3><p>One repeatable way to review, rank and improve hundreds of services and deployments.</p></div>
-    </div>
-    <p class="small" style="margin-top:1em">Built on ISO/IEC 25010:2023, the AWS Well-Architected Framework and the Google Cloud Architecture Framework</p>
+  <section id="why-slide">
+    <h2 style="font-size:1.15em;line-height:1.25;margin-bottom:0.3em">A shared language lets every team deliver fast, while every service stays within agreed quality limits.</h2>
+    <svg class="talk" viewBox="0 0 1100 530" role="img" aria-label="A platform engineer asks the network engineer for an API to reserve IP ranges for 100 clusters; the network engineer allocates IPs from a spreadsheet, three working days per request">
+      <!-- platform engineer, department 1 (cartoon) -->
+      <g class="cust">
+        <path d="M70 500 v-62 q0 -58 60 -58 q60 0 60 58 v62 z" fill="#5e35b1"/>
+        <path d="M108 384 q22 30 44 0" stroke="#fff" stroke-width="4" fill="none"/>
+        <rect x="120" y="350" width="20" height="26" fill="#c98e62"/>
+        <circle cx="82" cy="310" r="10" fill="#c98e62"/><circle cx="178" cy="310" r="10" fill="#c98e62"/>
+        <circle cx="130" cy="306" r="48" fill="#d9a072"/>
+        <path d="M82 300 q0 -66 50 -66 q50 0 48 60 q-14 -30 -40 -28 q-22 2 -36 -8 q-10 18 -22 42 z" fill="#1c1c1c"/>
+        <path d="M104 288 q9 -6 18 -2 M140 286 q9 -4 18 2" stroke="#1c1c1c" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="113" cy="306" rx="8" ry="9" fill="#fff"/><ellipse cx="147" cy="306" rx="8" ry="9" fill="#fff"/>
+        <circle cx="114" cy="304" r="4.5" fill="#12324f"/><circle cx="148" cy="304" r="4.5" fill="#12324f"/>
+        <path d="M118 332 q12 8 24 0" stroke="#6b3a1f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M150 470 l70 -52 q8 -6 14 2 q6 8 -2 14 l-62 52 z" fill="#5e35b1"/>
+        <rect x="196" y="388" width="78" height="104" rx="8" fill="#12324f" transform="rotate(12 235 440)"/>
+        <rect x="203" y="396" width="64" height="86" rx="4" fill="#e8f0fb" transform="rotate(12 235 440)"/>
+        <text x="236" y="438" text-anchor="middle" transform="rotate(12 235 440)" style="font-size:20px;font-weight:700;fill:#12324f">100×</text>
+        <text x="236" y="458" text-anchor="middle" transform="rotate(12 235 440)" style="font-size:12px;font-weight:600;fill:#1f5fae">clusters</text>
+      </g>
+      <text x="4" y="522" class="who">Platform engineer · OCP department</text>
+      <!-- network engineer (cartoon) -->
+      <g class="eng">
+        <path d="M910 500 v-62 q0 -58 60 -58 q60 0 60 58 v62 z" fill="#e5712f"/>
+        <path d="M950 382 l20 30 l20 -30" stroke="#fff" stroke-width="4" fill="none"/>
+        <rect x="960" y="350" width="20" height="26" fill="#f0c49c"/>
+        <circle cx="922" cy="310" r="10" fill="#f0c49c"/><circle cx="1018" cy="310" r="10" fill="#f0c49c"/>
+        <circle cx="970" cy="306" r="48" fill="#f6d1ad"/>
+        <path d="M922 318 q4 42 48 42 q44 0 48 -42 q-10 20 -48 20 q-38 0 -48 -20 z" fill="#8d5a2b"/>
+        <path d="M924 296 q-2 -58 46 -58 q48 0 46 58 q-8 -26 -46 -28 q-38 2 -46 28 z" fill="#8d5a2b"/>
+        <path d="M944 288 l20 4 M996 288 l-20 4" stroke="#5a3515" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="955" cy="306" rx="8" ry="8" fill="#fff"/><ellipse cx="985" cy="306" rx="8" ry="8" fill="#fff"/>
+        <circle cx="955" cy="307" r="4.5" fill="#12324f"/><circle cx="985" cy="307" r="4.5" fill="#12324f"/>
+        <path d="M958 336 h24" stroke="#5a3515" stroke-width="4" stroke-linecap="round"/>
+        <g transform="rotate(-8 900 440)">
+          <rect x="842" y="396" width="116" height="92" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="3"/>
+          <rect x="842" y="396" width="116" height="18" rx="6" fill="#2e7d32"/>
+          <path d="M842 432 h116 M842 450 h116 M842 468 h116 M880 414 v74 M918 414 v74" stroke="#9cc9a0" stroke-width="2"/>
+          <text x="900" y="410" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#fff">IP sheet</text>
+        </g>
+      </g>
+      <text x="1096" y="522" text-anchor="end" class="who">Network engineer · Network department</text>
+
+      <g class="ex" data-i="0">
+        <g class="b1"><path d="M210 40 h616 a24 24 0 0 1 24 24 v86 a24 24 0 0 1 -24 24 h-536 l-90 70 l20 -70 h-10 a24 24 0 0 1 -24 -24 v-86 a24 24 0 0 1 24 -24 z" fill="#fff" stroke="#5e35b1" stroke-width="3"/>
+          <text x="236" y="98" class="say">I need IP ranges for <tspan class="cool">100 OpenShift clusters</tspan>.</text><text x="236" y="138" class="say">Is there an API to reserve them?</text></g>
+        <g class="b2"><path d="M250 206 h610 a24 24 0 0 1 24 24 v80 a24 24 0 0 1 -24 24 h-10 l20 46 l-80 -46 h-540 a24 24 0 0 1 -24 -24 v-80 a24 24 0 0 1 24 -24 z" fill="#fdeadf" stroke="#e5712f" stroke-width="3"/>
+          <text x="266" y="262" class="say">IPs are allocated from our <tspan class="hot">spreadsheet</tspan>.</text><text x="266" y="302" class="say">Fill in the form, <tspan class="hot">three working days</tspan> per request.</text></g>
+        <g class="b3"><rect x="370" y="410" width="360" height="46" rx="23" fill="#fde3e3"/><text x="550" y="440" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#c62828">⏳ Cluster creation stuck, waiting for IPs</text></g>
+      </g>
+      <g class="dots"></g>
+    </svg>
     <aside class="notes">
-      The vocabulary comes from ISO 25010; the pillars from AWS and Google. Nothing here is invented from scratch.
+      Real conversations between departments. Each department works reasonably on its own terms, but the terms differ:
+      one needs an API, the other allocates IPs from a spreadsheet through forms. The framework gives every department the same requirements (R1–R5,
+      self-service) and the same way to describe quality, so services can be composed.
     </aside>
   </section>
 
-  <!-- 3. Requirements -->
+  <!-- 3. Requirements and qualities -->
   <section>
-    <h2>Requirements: what every service does</h2>
-    <div class="life">
-      <div class="life-stage">
-        <div class="inst"><span class="ver v1">v1.0</span><span class="ver v2">v1.1</span>instance</div>
-      </div>
-      <div class="status">
-        <span>R1 Provision: a consumer obtains an instance on demand</span>
-        <span>R5 Use: the consumer accesses and uses it, for as long as it exists</span>
-        <span>R2 Modify: size, configuration and scale change</span>
-        <span>R3 Upgrade: the provider renews it: patches and versions</span>
-        <span>R4 Decommission: it is released, its resources and data disposed of</span>
-      </div>
-      <div class="reqs">
-        <div class="req r1"><b>R1</b>Provision</div>
-        <div class="req r5"><b>R5</b>Use</div>
-        <div class="req r2"><b>R2</b>Modify</div>
-        <div class="req r3"><b>R3</b>Upgrade</div>
-        <div class="req r4"><b>R4</b>Decommission</div>
-      </div>
+    <h2 style="margin-bottom:0.25em">Requirements and qualities</h2>
+    <p class="rq-sentence">A requirement says <b>what</b> a service does. A quality says <b>how well</b> it does it, and is always measured on a requirement.</p>
+    <div class="rq-scene">
+      <svg viewBox="0 0 1160 380" role="img" aria-label="An anonymous provision request is blocked by zero trust; an authorized user provisions an instance spread over three zones and uses it; zone B fails and the user keeps working without noticing">
+        <text class="rq-cap rq-c1" x="580" y="24" text-anchor="middle">R1 Provision · QG1 Security: an anonymous request is blocked by zero trust</text>
+        <text class="rq-cap rq-c2" x="580" y="24" text-anchor="middle">R1 Provision · QG1 Security: an authorized user gets an instance, spread over three zones</text>
+        <text class="rq-cap rq-c3" x="580" y="24" text-anchor="middle">R5 Use: the user works with the instance</text>
+        <text class="rq-cap rq-c4" x="580" y="24" text-anchor="middle">R5 Use · QG2 Reliability: zone B fails, and the user keeps working without noticing</text>
+
+        <line class="lane" x1="124" y1="100" x2="330" y2="178"/>
+        <line class="lane" x1="124" y1="280" x2="330" y2="200"/>
+        <line class="lane" x1="380" y1="190" x2="700" y2="75"/>
+        <line class="lane" x1="380" y1="190" x2="700" y2="190"/>
+        <line class="lane" x1="380" y1="190" x2="700" y2="305"/>
+
+        <circle cx="90" cy="100" r="34" fill="#9aa6b5"/><text class="wht" x="90" y="98" text-anchor="middle" style="font-size:12px">Anonymous</text><text class="wht" x="90" y="113" text-anchor="middle" style="font-size:10.5px;font-weight:400">no identity</text>
+        <circle cx="90" cy="280" r="34" fill="#12324f"/><text class="wht" x="90" y="278" text-anchor="middle" style="font-size:12px">Authorized</text><text class="wht" x="90" y="293" text-anchor="middle" style="font-size:10.5px;font-weight:400">valid identity</text>
+
+        <rect x="330" y="140" width="50" height="100" rx="10" fill="#12324f"/>
+        <text class="wht" x="355" y="187" text-anchor="middle" style="font-size:20px">🔒</text>
+        <text class="lbl" x="355" y="130" text-anchor="middle">Zero trust</text>
+
+        <rect class="box" x="700" y="40" width="440" height="80" rx="12"/>
+        <rect class="box rq-zoneb" x="700" y="150" width="440" height="80" rx="12"/>
+        <rect class="box" x="700" y="260" width="440" height="80" rx="12"/>
+        <text class="lbl" x="720" y="85">Zone A</text><text class="lbl" x="720" y="195">Zone B</text><text class="lbl" x="720" y="305">Zone C</text>
+        <g class="rq-block"><rect x="900" y="55" width="200" height="50" rx="10" fill="#1f5fae"/><text class="wht" x="1000" y="85" text-anchor="middle">service instance</text></g>
+        <g class="rq-block b2 rq-blockb"><rect x="900" y="165" width="200" height="50" rx="10" fill="#1f5fae"/><text class="wht" x="1000" y="195" text-anchor="middle">service instance</text></g>
+        <g class="rq-block b3"><rect x="900" y="275" width="200" height="50" rx="10" fill="#1f5fae"/><text class="wht" x="1000" y="305" text-anchor="middle">service instance</text></g>
+
+        <circle class="rq-dot rq-anon-dot" cx="0" cy="0" r="7"/>
+        <circle class="rq-dot rq-prov-dot" cx="0" cy="0" r="7"/>
+        <circle class="rq-dot rq-ua" cx="0" cy="0" r="6"/><circle class="rq-dot rq-ua rq-d2" cx="0" cy="0" r="6"/>
+        <circle class="rq-dot rq-ub" cx="0" cy="0" r="6"/><circle class="rq-dot rq-ub rq-d2" cx="0" cy="0" r="6"/>
+        <circle class="rq-dot rq-uc" cx="0" cy="0" r="6"/><circle class="rq-dot rq-uc rq-d2" cx="0" cy="0" r="6"/>
+        <circle class="rq-dot rq-ua x rq-d1" cx="0" cy="0" r="6"/><circle class="rq-dot rq-ua x rq-d3" cx="0" cy="0" r="6"/>
+        <circle class="rq-dot rq-uc x rq-d1" cx="0" cy="0" r="6"/><circle class="rq-dot rq-uc x rq-d3" cx="0" cy="0" r="6"/>
+
+        <g><circle cx="300" cy="166" r="15" fill="#c62828"/><text class="wht" x="300" y="171" text-anchor="middle">✕</text>
+          <text x="274" y="192" text-anchor="end" style="font-size:14px;font-weight:700;fill:#c62828">no identity: blocked</text>
+          <text x="274" y="208" text-anchor="end" style="font-size:12px;font-weight:600;fill:#c62828">QG1.1 Zero trust</text></g>
+        <g class="rq-show rq-allowed"><circle cx="300" cy="212" r="15" fill="#2e7d32"/><text class="wht" x="300" y="217" text-anchor="middle">✓</text>
+          <text x="250" y="264" style="font-size:14px;font-weight:700;fill:#2e7d32">authenticated and authorized</text></g>
+        <g class="rq-show rq-failed"><rect x="760" y="208" width="110" height="24" rx="12" fill="#c62828"/><text class="wht" x="815" y="225" text-anchor="middle">zone failed</text></g>
+        <g class="rq-show rq-fine"><rect x="20" y="326" width="250" height="40" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+          <text x="145" y="352" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#2e7d32">Still working ✓ · SLO kept</text></g>
+      </svg>
     </div>
-    <p class="small" style="margin-top:0.8em">A requirement is a <b>business operation</b>, not how the service is built (ADR-0001)</p>
+    <div class="rq-chips">
+      <span class="rq-chip r1"><b>R1</b>Provision</span><span class="rq-chip"><b>R2</b>Modify</span><span class="rq-chip"><b>R3</b>Upgrade</span><span class="rq-chip"><b>R4</b>Decommission</span><span class="rq-chip r5"><b>R5</b>Use</span>
+      <span class="rq-sep"></span>
+      <span class="rq-chip q q1"><b>QG1</b>Security</span><span class="rq-chip q q2"><b>QG2</b>Reliability</span>
+    </div>
     <aside class="notes">
-      The animation follows one instance through its life. R5 Use was added after review: the most basic
-      expectation, "the thing I got still works", must be visible as a requirement.
+      One story, two ideas. Requirements are what the service does: R1 Provision, then R5 Use. Qualities are how well:
+      zero trust blocks the anonymous request and lets the authorized user through (QG1 Security); when zone B fails,
+      the instance keeps serving from zones A and C and the user doesn't notice (QG2 Reliability).
+      R2 Modify, R3 Upgrade and R4 Decommission complete the instance's life.
     </aside>
   </section>
 
-  <!-- 4. Quality on requirement -->
-  <section>
-    <h2>A quality is always measured on a requirement</h2>
-    <div class="srm">
-      <div class="s fragment"><h4>Stimulus</h4>A tenant cluster upgrade is triggered<br><b class="accent">R3 Upgrade</b></div>
-      <div class="arrow fragment">→</div>
-      <div class="s fragment"><h4>Response</h4>The upgrade completes</div>
-      <div class="arrow fragment">→</div>
-      <div class="s fragment"><h4>Measure</h4>Done within 1.5 h<br><b class="accent">QG3 Performance</b>
-        <div class="timer"><i></i><em></em></div></div>
-    </div>
-    <p class="fragment" style="font-size:0.66em;margin-top:1em">If it takes 3 hours, it misses the measure, and the miss uses <b>error budget</b> in the SLA framework.</p>
-    <p class="small">The scenario form comes from SEI's ATAM (ADR-0002)</p>
-    <aside class="notes">
-      Click through: stimulus, response, measure. Neither a requirement nor a quality is useful alone.
-    </aside>
-  </section>
-
-  <!-- 5. Two kinds -->
-  <section>
-    <h2>Two kinds of quality, two ways to check them</h2>
-    <div class="cards">
-      <div class="card" style="border-top-color:var(--good)"><h3 style="color:var(--good)">Runtime</h3>
-        <p><b>QG2 Reliability · QG3 Performance</b></p>
-        <p>Seen every time an operation runs: did it work, how long did it take?</p>
-        <p>Checked with <b>SLOs and error budgets</b>, per requirement, in the SLA framework.</p></div>
-      <div class="card"><h3>Built-in</h3>
-        <p><b>QG1 · QG4 – QG8</b></p>
-        <p>Properties of how the service is built and run: security, operability, cost…</p>
-        <p>Checked with <b>automated checks, the scorecard and reviews</b>.</p></div>
-    </div>
-    <aside class="notes">
-      Runtime qualities are what the business sees. Built-in qualities make the runtime results achievable.
-    </aside>
-  </section>
-
-  <!-- 6. Eight quality goals -->
+  <!-- 4. Eight quality goals -->
   <section>
     <h2>Eight quality goals</h2>
     <div class="qgrid">
@@ -404,16 +490,15 @@
       <div class="qcell"><b>QG5</b><span>Flexibility</span><em>depends on capabilities, not products</em></div>
       <div class="qcell"><b>QG6</b><span>Consumability</span><em>found and used without help</em></div>
       <div class="qcell"><b>QG7</b><span>Cost Efficiency</span><em>every unit owned and visible</em></div>
-      <div class="qcell rev"><b>QG8</b><span>Sustainability</span><em>under review</em></div>
+      <div class="qcell"><b>QG8</b><span>Sustainability</span></div>
     </div>
     <p class="small" style="margin-top:0.8em">Green: runtime, checked with SLOs · Blue: built-in, checked by the scorecard</p>
     <aside class="notes">
       The review in November cut the list from ten goals to eight and removed or merged many scenarios.
-      QG8 Sustainability is still under review.
     </aside>
   </section>
 
-  <!-- 7. QG1 Security -->
+  <!-- 5. QG1 Security -->
   <section>
     <div class="qg-head"><span class="qg-id">QG1</span><h2>Security</h2><span class="tag built">Built-in · scorecard</span></div>
     <div class="qg-body">
@@ -454,7 +539,7 @@
     </aside>
   </section>
 
-  <!-- 8. QG2 Reliability -->
+  <!-- 6. QG2 Reliability -->
   <section>
     <div class="qg-head"><span class="qg-id">QG2</span><h2>Reliability</h2><span class="tag run">Runtime · SLOs</span></div>
     <div class="qg-body">
@@ -498,7 +583,7 @@
     </aside>
   </section>
 
-  <!-- 9. QG3 Performance -->
+  <!-- 7. QG3 Performance -->
   <section>
     <div class="qg-head"><span class="qg-id">QG3</span><h2>Performance Efficiency</h2><span class="tag run">Runtime · SLOs</span></div>
     <div class="qg-body">
@@ -537,7 +622,7 @@
     </aside>
   </section>
 
-  <!-- 10. QG4 Operability -->
+  <!-- 8. QG4 Operability -->
   <section>
     <div class="qg-head"><span class="qg-id">QG4</span><h2>Operability</h2><span class="tag built">Built-in · scorecard</span></div>
     <div class="qg-body">
@@ -574,7 +659,7 @@
     </aside>
   </section>
 
-  <!-- 11. QG5 Flexibility -->
+  <!-- 9. QG5 Flexibility -->
   <section>
     <div class="qg-head"><span class="qg-id">QG5</span><h2>Flexibility</h2><span class="tag built">Built-in · scorecard</span></div>
     <div class="qg-body">
@@ -610,7 +695,7 @@
     </aside>
   </section>
 
-  <!-- 12. QG6 Consumability -->
+  <!-- 10. QG6 Consumability -->
   <section>
     <div class="qg-head"><span class="qg-id">QG6</span><h2>Consumability</h2><span class="tag built">Built-in · scorecard</span></div>
     <div class="qg-body">
@@ -651,7 +736,7 @@
     </aside>
   </section>
 
-  <!-- 13. QG7 Cost Efficiency -->
+  <!-- 11. QG7 Cost Efficiency -->
   <section>
     <div class="qg-head"><span class="qg-id">QG7</span><h2>Cost Efficiency</h2><span class="tag built">Built-in · scorecard</span></div>
     <div class="qg-body">
@@ -691,9 +776,9 @@
     </aside>
   </section>
 
-  <!-- 14. QG8 Sustainability -->
+  <!-- 12. QG8 Sustainability -->
   <section>
-    <div class="qg-head"><span class="qg-id">QG8</span><h2>Sustainability</h2><span class="tag review">Under review</span></div>
+    <div class="qg-head"><span class="qg-id">QG8</span><h2>Sustainability</h2></div>
     <div class="qg-body">
       <div class="scene">
         <svg viewBox="0 0 600 340" role="img" aria-label="Workloads are consolidated onto fewer hosts and the freed hosts are powered down">
@@ -717,7 +802,6 @@
           <li><b>QG8.3</b> Hardware lifecycle: refresh decided on energy as well as cost</li>
           <li><b>QG8.5</b> All data under a lifecycle policy</li>
         </ul>
-        <p class="maps" style="color:#e5712f">Candidate for removal. Open question: does the server life cycle move to QG2 Reliability?</p>
       </div>
     </div>
     <aside class="notes">
@@ -725,26 +809,14 @@
     </aside>
   </section>
 
-  <!-- 15. Principles -->
+  <!-- 13. Into practice -->
   <section>
-    <h2>Cross-cutting principles</h2>
-    <ol class="plist">
-      <li class="fragment"><b>Design for change.</b> Small, frequent changes with fast feedback.</li>
-      <li class="fragment"><b>Document your architecture.</b> arc42 and ADRs for every service.</li>
-      <li class="fragment"><b>Simplify.</b> Start minimal; use platform services before building your own.</li>
-      <li class="fragment"><b>Decouple.</b> Upgrade, secure, scale and monitor components independently.</li>
-      <li class="fragment"><b>Prefer stateless.</b> Keep state in managed data services.</li>
-      <li class="fragment"><b>Verify every change against every quality.</b> AI-written and human-written code pass the same gates.</li>
-      <li class="fragment draft"><b>Event integration</b> <i>(draft)</i>. Documented, versioned events: AsyncAPI, CloudEvents.</li>
+    <h2>Putting the framework into practice</h2>
+    <ol class="rules steps-top">
+      <li><b>Decide the service production baseline</b>: the minimum every service meets to go live</li>
+      <li><b>Catalog existing services</b> and rank them with the scorecard: Bronze, Silver, Gold</li>
+      <li><b>Create automated tests</b> so teams check their services during development</li>
     </ol>
-    <aside class="notes">
-      1–5 follow the Google Cloud Architecture Framework core principles; 6 follows the ISO 25010 guidance for the AI era.
-    </aside>
-  </section>
-
-  <!-- 16. Scorecard -->
-  <section>
-    <h2>The scorecard: from principles to practice</h2>
     <div class="stairs-wrap">
       <div class="scene" style="flex:0 0 600px">
         <svg viewBox="0 0 600 330" role="img" aria-label="A service climbs from Bronze to Silver to Gold as it passes the checks of each level">
@@ -764,59 +836,39 @@
           <text class="sc-l3" x="20" y="92" style="font-size:15px;font-weight:700;fill:#2e7d32">✓ Gold: resilient and portable</text>
         </svg>
       </div>
-      <ul class="rules">
-        <li>One <b>check</b> per quality goal scenario: 32 today</li>
-        <li>A level is reached only when <b>every check at that level and below</b> passes</li>
-        <li>A service's level = its <b>weakest production deployment</b></li>
-        <li>Failed check risk: Bronze <b>High</b>, Silver <b>Medium</b>, Gold <b>Low</b></li>
-        <li>SLO results are shown next to the level, not inside it</li>
-      </ul>
+      <div class="steps-col">
+        <table class="lvl-table">
+          <tr><th>Level</th><th>Means</th></tr>
+          <tr><td><i style="background:#86b6ef"></i>Bronze</td><td>Ready for production: the basics every service needs</td></tr>
+          <tr><td><i style="background:#3987e5"></i>Silver</td><td>Operable and secure: runs safely day to day</td></tr>
+          <tr><td><i style="background:#12324f"></i>Gold</td><td>Resilient and portable: survives failures, moves between sites</td></tr>
+        </table>
+      </div>
     </div>
     <aside class="notes">
-      Checks come from automated signals (policy compliance, CI, metrics) or a half-day review based on ATAM.
+      Three steps. First, agree the baseline a service must meet before production; the scorecard's Bronze level is
+      that baseline. Second, catalog the services we already run and rank them, so we know where we stand. Third,
+      turn the checks into automated tests that teams run while they build, not only at review time.
     </aside>
   </section>
 
-  <!-- 17. Dashboard -->
+  <!-- 14. Vision -->
   <section>
-    <h2>What teams and managers see</h2>
-    <img src="../docs/scorecard/dashboards/fleet-overview.png" alt="Fleet overview dashboard: services ranked by level, checks passing by quality goal and site" style="width:92%;border-radius:10px;box-shadow:0 6px 24px rgba(18,50,79,.18)">
-    <p class="small">Example dashboard, illustrative data · also: deployments ranking, service detail</p>
+    <h2 style="margin-bottom:0.2em">Our vision: every service on one map</h2>
+    <p style="font-size:0.85em;color:var(--navy);margin:0 auto 0.4em;width:94%;line-height:1.3">Every service is recorded and tracked in one place, so we always know where each one stands
+      and can focus our effort on the gaps that matter most.</p>
+    <img src="../docs/scorecard/dashboards/fleet-overview.png" alt="Fleet overview dashboard: services ranked by level, checks passing by quality goal and site" style="width:76%;margin-top:0.2em;border-radius:10px;box-shadow:0 6px 24px rgba(18,50,79,.18)">
+    <p class="small">Example dashboard, illustrative data</p>
     <aside class="notes">
-      Levels per deployment and per service, ranked, with the checks that block the next level. Built from one metric in Prometheus.
+      The goal: one map of every service and deployment, its level, and the checks that block the next level.
+      Instead of debating where to invest, we see the highest risks first and fix them.
     </aside>
   </section>
 
-  <!-- 18. How it fits -->
+  <!-- 15. More info -->
   <section>
-    <h2>How it fits together</h2>
-    <div class="cards">
-      <div class="card navy"><h3>What</h3><p><b>Requirements</b> R1–R5</p><p><b>Quality goals</b> QG1–QG8, as scenarios</p><p><b>Principles</b></p></div>
-      <div class="card" style="border-top-color:var(--good)"><h3 style="color:var(--good)">Runtime check</h3><p><b>SLA framework</b>: SLOs, error budgets, SLA</p><p>QG2, QG3</p></div>
-      <div class="card"><h3>Built-in check</h3><p><b>Scorecard</b>: checks, levels, ranking, dashboards</p><p>All quality goals</p></div>
-      <div class="card navy"><h3>Decide</h3><p><b>ADRs</b> for decisions</p><p><b>Exceptions</b> with an expiry date</p></div>
-    </div>
-    <aside class="notes">
-      What we want, how we check it at runtime and at build time, and how we record the decisions in between.
-    </aside>
-  </section>
-
-  <!-- 19. Next -->
-  <section>
-    <h2>Next steps</h2>
-    <ul class="rules" style="font-size:0.7em;width:80%;margin:0 auto">
-      <li class="fragment">Decide QG8 Sustainability and the server life cycle</li>
-      <li class="fragment">Calibrate the <code>N</code> targets in the quality goal measures</li>
-      <li class="fragment">Pilot the scorecard on the HCP + KubeVirt platform</li>
-      <li class="fragment">Automate: check catalog as data, scoring script, Grafana dashboards and alerts</li>
-      <li class="fragment">Then a Claude skill for onboarding, reviews and explanations</li>
-    </ul>
-  </section>
-
-  <!-- 20. More info -->
-  <section>
-    <h2>More info</h2>
-    <div class="cards">
+    <h2 style="margin-bottom:0.35em">More info</h2>
+    <div class="cards info">
       <div class="card"><h3>Principles</h3>
         <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles">Repository</a></p>
         <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/quality-goals">Quality goals</a></p>
@@ -828,6 +880,25 @@
         <p><a href="https://github.com/Idan-Maimon/sla-framework">Repository</a></p>
         <p><a href="https://idan-maimon.github.io/sla-framework/presentation/">Presentation</a></p></div>
     </div>
+    <div class="cards info" style="margin-top:0.5em">
+      <div class="card src aws"><h3>AWS</h3>
+        <p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/">Well-Architected Framework</a></p>
+        <p><a href="https://aws.amazon.com/blogs/architecture/using-cloud-fitness-functions-to-drive-evolutionary-architecture/">Cloud fitness functions</a></p>
+        <p><a href="https://d1.awsstatic.com/events/Summits/reinvent2022/ARC204_Scaling-AWS-Well-Architected-Reviews-through-the-enterprise.pdf">Scaling Well-Architected reviews</a></p></div>
+      <div class="card src gcp"><h3>Google</h3>
+        <p><a href="https://docs.cloud.google.com/architecture/framework">Google Cloud Architecture Framework</a></p>
+        <p><a href="https://sre.google/sre-book/service-level-objectives/">SRE book: Service Level Objectives</a></p>
+        <p><a href="https://sre.google/workbook/implementing-slos/">SRE workbook: Implementing SLOs</a></p></div>
+      <div class="card src other"><h3>Standards and methods</h3>
+        <p><a href="https://www.iso.org/obp/ui/#iso:std:iso-iec:25010:ed-2:v1:en">ISO/IEC 25010:2023 quality model</a></p>
+        <p><a href="https://quality.arc42.org">Q42: arc42 quality model</a></p>
+        <p><a href="https://www.sei.cmu.edu/documents/629/2000_005_001_13706.pdf">SEI ATAM</a></p>
+        <p><a href="https://www.thoughtworks.com/insights/articles/fitness-function-driven-development">Fitness function-driven development</a></p></div>
+    </div>
+    <aside class="notes">
+      Our own material on top; the sources it builds on below: AWS Well-Architected and fitness functions, Google's
+      Architecture Framework and SRE practice for SLOs, and the standards and methods behind the quality model and scenarios.
+    </aside>
   </section>
 
 </div>
@@ -836,6 +907,30 @@
 <script src="reveal.js/reveal.js"></script>
 <script src="reveal.js/plugin/notes.js"></script>
 <script>
+  // Why slide: each → shows the next conversation (one hidden fragment per extra conversation)
+  (function () {
+    const slide = document.getElementById('why-slide');
+    if (!slide) return;
+    const svg = slide.querySelector('.talk');
+    const n = slide.querySelectorAll('.ex').length;
+    for (let k = 1; k < n; k++) { const f = document.createElement('span'); f.className = 'fragment talk-driver'; slide.appendChild(f); }
+    if (n > 1) {
+      const dots = svg.querySelector('.dots');
+      for (let k = 0; k < n; k++) {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('class', 'dot'); c.dataset.i = k; c.setAttribute('cx', 550 - (n - 1) * 12 + k * 24); c.setAttribute('cy', 490); c.setAttribute('r', 6);
+        dots.appendChild(c);
+      }
+    }
+    function update() {
+      const i = slide.querySelectorAll('.talk-driver.visible').length;
+      slide.querySelectorAll('.ex').forEach(g => g.classList.toggle('active', +g.dataset.i === i));
+      slide.querySelectorAll('.dot').forEach(d => d.classList.toggle('on', +d.dataset.i === i));
+      svg.classList.remove('talking'); void svg.getBoundingClientRect();
+      if (Reveal.getCurrentSlide() === slide) svg.classList.add('talking');
+    }
+    ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(e => Reveal.on(e, update));
+  })();
   Reveal.initialize({
     hash: true,
     slideNumber: 'c/t',
