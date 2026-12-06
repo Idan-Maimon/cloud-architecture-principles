@@ -30,17 +30,6 @@
     .reveal .small { font-size: 0.66em; color: var(--muted); }
     .reveal .accent { color: var(--accent); font-weight: 600; }
 
-    /* cards */
-    .cards { display: flex; gap: 0.6em; justify-content: center; align-items: stretch; }
-    .card { flex: 1; background: var(--accent-soft); border-radius: 12px; padding: 0.6em 0.7em; font-size: 0.78em;
-            text-align: left; border-top: 6px solid var(--accent); }
-    .card h3 { font-size: 1.15em; margin: 0 0 0.3em; color: var(--accent); text-transform: none; }
-    .card p { margin: 0.25em 0; }
-    .cards.info .card { font-size: 0.6em; padding: 0.45em 0.7em; }
-    .cards.info .card h3 { font-size: 1.2em; margin-bottom: 0.2em; }
-    .card.src.aws { border-top-color: var(--warn); } .card.src.aws h3 { color: var(--warn); }
-    .card.src.gcp { border-top-color: var(--good); } .card.src.gcp h3 { color: var(--good); }
-    .card.src.other { border-top-color: var(--navy); } .card.src.other h3 { color: var(--navy); }
 
     /* quality goal slides */
     .qg-head { display: flex; align-items: center; gap: 0.5em; margin-bottom: 0.4em; }
@@ -332,11 +321,143 @@
     @keyframes scl3 { 0%, 74% { opacity: 0 } 78%, 94% { opacity: 1 } 100% { opacity: 0 } }
     .sc-l1, .sc-l2, .sc-l3 { opacity: 0; }
 
+    /* vision: internal API slide, 18s: site C joins, the API stretches, services deploy there */
+    .vi-scene { background: #f7f9fc; border-radius: 16px; padding: 6px 10px; }
+    .vi-scene svg { display: block; width: 1100px; height: 436px; margin: 0 auto; }
+    .vi-scene text { font-family: "Source Sans Pro", Helvetica, sans-serif; }
+    .vi-cap { font-size: 16px; font-weight: 600; fill: var(--navy); opacity: 0; }
+    .vi-dot { fill: var(--accent); offset-rotate: 0deg; opacity: 0; }
+    .vi-cV { fill: #6366f1; offset-path: path('M580 38 L580 74 L585 128'); }
+    .vi-cD { fill: #6366f1; offset-path: path('M580 38 L580 74 L730 128'); }
+    .vi-vA { offset-path: path('M585 162 L585 220 L340 300'); }
+    .vi-vB { offset-path: path('M585 162 L585 220 L580 300'); }
+    .vi-vC { offset-path: path('M585 162 L585 220 L820 300'); }
+    .vi-dA { fill: #7c3aed; offset-path: path('M730 162 L660 220 L340 300'); }
+    .vi-dB { fill: #7c3aed; offset-path: path('M730 162 L660 220 L580 300'); }
+    .vi-dC { fill: #7c3aed; offset-path: path('M730 162 L660 220 L820 300'); }
+    .reveal section.present .vi-dot { animation: viMove 1.8s linear infinite, viOn 18s step-end infinite; }
+    .reveal section.present .vi-dot.c { animation: viMove 1.8s linear infinite, viOnC 18s step-end infinite; }
+    .reveal section.present .vi-dot.d2 { animation-delay: .6s, 0s; } .reveal section.present .vi-dot.d3 { animation-delay: 1.2s, 0s; }
+    @keyframes viMove { from { offset-distance: 0% } to { offset-distance: 100% } }
+    @keyframes viOn  { 0% { opacity: 1 } 97% { opacity: 0 } }
+    @keyframes viOnC { 0% { opacity: 0 } 72% { opacity: 1 } 97% { opacity: 0 } }
+    .vi-siteC, .vi-bbC, .vi-laneC, .vi-apiC, .vi-join, .vi-instC { opacity: 0; }
+    .reveal section.present .vi-siteC { animation: viSiteC 18s infinite; }
+    @keyframes viSiteC { 0%, 20% { opacity: .18 } 26%, 97% { opacity: 1 } 100% { opacity: .18 } }
+    .vi-siteC { opacity: .18; }
+    .reveal section.present .vi-bbC { animation: viShow 18s infinite; animation-name: viBB; }
+    @keyframes viBB { 0%, 20% { opacity: 0 } 25%, 97% { opacity: 1 } 100% { opacity: 0 } }
+    .reveal section.present .vi-join { animation: viJoin 18s infinite; }
+    @keyframes viJoin { 0%, 21% { opacity: 0 } 25%, 36% { opacity: 1 } 39%, 100% { opacity: 0 } }
+    .vi-api { transform-box: fill-box; transform-origin: left center; transform: scaleX(0.657); }
+    .reveal section.present .vi-api { animation: viApi 18s infinite; }
+    @keyframes viApi { 0%, 39% { transform: scaleX(0.657) } 47%, 97% { transform: scaleX(1) } 100% { transform: scaleX(0.657) } }
+    .reveal section.present .vi-apiC { animation: viApiC 18s infinite; }
+    @keyframes viApiC { 0%, 46% { opacity: 0 } 49%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
+    .reveal section.present .vi-laneC { animation: viLaneC 18s infinite; }
+    @keyframes viLaneC { 0%, 54% { opacity: 0 } 57%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
+    .vi-instC { transform-box: fill-box; transform-origin: center; }
+    .reveal section.present .vi-instC { animation: viInstC 18s infinite; }
+    @keyframes viInstC { 0%, 57% { opacity: 0; transform: scale(.4) } 62%, 97% { opacity: 1; transform: none } 99%, 100% { opacity: 0 } }
+    .reveal section.present .vi-c1 { animation: viC1 18s infinite; }
+    .reveal section.present .vi-c2 { animation: viC2 18s infinite; }
+    .reveal section.present .vi-c3 { animation: viC3 18s infinite; }
+    .reveal section.present .vi-c4 { animation: viC4 18s infinite; }
+    .reveal section.present .vi-c5 { animation: viC5 18s infinite; }
+    @keyframes viC1 { 0%, 19% { opacity: 1 } 21%, 100% { opacity: 0 } }
+    @keyframes viC2 { 0%, 20% { opacity: 0 } 22%, 37% { opacity: 1 } 39%, 100% { opacity: 0 } }
+    @keyframes viC3 { 0%, 38% { opacity: 0 } 40%, 53% { opacity: 1 } 55%, 100% { opacity: 0 } }
+    @keyframes viC4 { 0%, 54% { opacity: 0 } 56%, 70% { opacity: 1 } 72%, 100% { opacity: 0 } }
+    @keyframes viC5 { 0%, 71% { opacity: 0 } 73%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
+
+    /* vision v2: control and data paths, 18s */
+    .vk-scene { background: #f7f9fc; border-radius: 16px; padding: 6px 10px; }
+    .vk-scene svg { display: block; width: 1030px; height: 444px; margin: 0 auto; }
+    .vk-scene text { font-family: "Source Sans Pro", Helvetica, sans-serif; }
+    .vk-ctl { stroke: #d32f2f; stroke-width: 2; stroke-dasharray: 7 5; opacity: .55; }
+    .vk-dat { stroke: #1f5fae; stroke-width: 3; opacity: .7; }
+    .vk-cap { font-size: 16px; font-weight: 600; fill: var(--navy); opacity: 0; }
+    .vk-dot { offset-rotate: 0deg; opacity: 0; }
+    .vk-dot.k, .vk-dot.kc { fill: #d32f2f; } .vk-dot.u, .vk-dot.uc { fill: #1f5fae; }
+    .vk-cV { offset-path: path('M1040 212 L960 104 L585 104 L585 128'); }
+    .vk-cD { offset-path: path('M1040 212 L960 104 L730 104 L730 128'); }
+    .vk-vA { offset-path: path('M585 162 L585 220 L340 326'); }
+    .vk-vB { offset-path: path('M585 162 L585 220 L580 326'); }
+    .vk-vC { offset-path: path('M585 162 L585 220 L820 326'); }
+    .vk-dA { offset-path: path('M730 162 L660 220 L340 326'); }
+    .vk-dB { offset-path: path('M730 162 L660 220 L580 326'); }
+    .vk-dC { offset-path: path('M730 162 L660 220 L820 326'); }
+    .vk-uA { offset-path: path('M136 206 L230 283 L340 283 L340 330'); }
+    .vk-uB { offset-path: path('M136 206 L230 283 L580 283 L580 330'); }
+    .vk-uC { offset-path: path('M136 206 L230 283 L820 283 L820 330'); }
+    .reveal section.present .vk-dot.k  { animation: vkMove 1.8s linear infinite, vkCtlAB 18s step-end infinite; }
+    .reveal section.present .vk-dot.kc { animation: vkMove 1.8s linear infinite, vkCtlC 18s step-end infinite; }
+    .reveal section.present .vk-dot.u  { animation: vkMove 2s linear infinite, vkDatAB 18s step-end infinite; }
+    .reveal section.present .vk-dot.uc { animation: vkMove 2s linear infinite, vkDatC 18s step-end infinite; }
+    .reveal section.present .vk-dot.d2 { animation-delay: .6s, 0s; } .reveal section.present .vk-dot.d3 { animation-delay: 1.2s, 0s; }
+    @keyframes vkMove { from { offset-distance: 0% } to { offset-distance: 100% } }
+    @keyframes vkCtlAB { 0% { opacity: 1 } 18% { opacity: 0 } }
+    @keyframes vkCtlC  { 0% { opacity: 0 } 51% { opacity: 1 } 66% { opacity: 0 } }
+    @keyframes vkDatAB { 0% { opacity: 0 } 20% { opacity: 1 } 97% { opacity: 0 } }
+    @keyframes vkDatC  { 0% { opacity: 0 } 75% { opacity: 1 } 97% { opacity: 0 } }
+    .vk-instAB, .vk-instC { transform-box: fill-box; transform-origin: center; opacity: 0; }
+    .reveal section.present .vk-instAB { animation: vkInstAB 18s infinite; }
+    @keyframes vkInstAB { 0%, 9% { opacity: 0; transform: scale(.4) } 13%, 97% { opacity: 1; transform: none } 99%, 100% { opacity: 0 } }
+    .reveal section.present .vk-instC { animation: vkInstC 18s infinite; }
+    @keyframes vkInstC { 0%, 60% { opacity: 0; transform: scale(.4) } 64%, 97% { opacity: 1; transform: none } 99%, 100% { opacity: 0 } }
+    .vk-siteC { opacity: .18; }
+    .reveal section.present .vk-siteC { animation: vkSiteC 18s infinite; }
+    @keyframes vkSiteC { 0%, 36% { opacity: .18 } 40%, 97% { opacity: 1 } 100% { opacity: .18 } }
+    .vk-bbC, .vk-join, .vk-apiC, .vk-laneC, .vk-lbC, .vk-ldatC { opacity: 0; }
+    .reveal section.present .vk-bbC { animation: vkBB 18s infinite; }
+    @keyframes vkBB { 0%, 36% { opacity: 0 } 40%, 97% { opacity: 1 } 100% { opacity: 0 } }
+    .reveal section.present .vk-join { animation: vkJoin 18s infinite; }
+    @keyframes vkJoin { 0%, 37% { opacity: 0 } 40%, 46% { opacity: 1 } 49%, 100% { opacity: 0 } }
+    .vk-api, .vk-lb { transform-box: fill-box; transform-origin: left center; transform: scaleX(0.657); }
+    .reveal section.present .vk-api { animation: vkApi 18s infinite; }
+    @keyframes vkApi { 0%, 41% { transform: scaleX(0.657) } 48%, 97% { transform: scaleX(1) } 100% { transform: scaleX(0.657) } }
+    .reveal section.present .vk-apiC { animation: vkApiC 18s infinite; }
+    @keyframes vkApiC { 0%, 47% { opacity: 0 } 50%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
+    .reveal section.present .vk-laneC { animation: vkLaneC 18s infinite; }
+    @keyframes vkLaneC { 0%, 50% { opacity: 0 } 52%, 97% { opacity: .55 } 99%, 100% { opacity: 0 } }
+    .reveal section.present .vk-lb { animation: vkLb 18s infinite; }
+    @keyframes vkLb { 0%, 68% { transform: scaleX(0.657) } 74%, 97% { transform: scaleX(1) } 100% { transform: scaleX(0.657) } }
+    .reveal section.present .vk-lbC { animation: vkLbC 18s infinite; }
+    @keyframes vkLbC { 0%, 73% { opacity: 0 } 76%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
+    .reveal section.present .vk-ldatC { animation: vkLdC 18s infinite; }
+    @keyframes vkLdC { 0%, 74% { opacity: 0 } 76%, 97% { opacity: .7 } 99%, 100% { opacity: 0 } }
+    .vk-engAB, .vk-custAB, .vk-custABC, .vk-availAB, .vk-availABC { opacity: 0; }
+    .reveal section.present .vk-engAB { animation: vkEngAB 18s infinite; }
+    .reveal section.present .vk-custAB { animation: vkCustAB 18s infinite; }
+    .reveal section.present .vk-custABC { animation: vkCustABC 18s infinite; }
+    .reveal section.present .vk-availAB { animation: vkAvAB 18s infinite; }
+    .reveal section.present .vk-availABC { animation: vkAvABC 18s infinite; }
+    @keyframes vkEngAB { 0%, 16% { opacity: 1 } 18%, 100% { opacity: 0 } }
+    @keyframes vkCustAB { 0%, 20% { opacity: 0 } 22%, 70% { opacity: 1 } 72%, 100% { opacity: 0 } }
+    @keyframes vkCustABC { 0%, 71% { opacity: 0 } 73%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    @keyframes vkAvAB { 0%, 12% { opacity: 0 } 14%, 62% { opacity: 1 } 64%, 100% { opacity: 0 } }
+    @keyframes vkAvABC { 0%, 63% { opacity: 0 } 65%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    .vk-engC { opacity: 0; }
+    .reveal section.present .vk-engC { animation: vkEngC 18s infinite; }
+    @keyframes vkEngC { 0%, 50% { opacity: 0 } 52%, 66% { opacity: 1 } 68%, 100% { opacity: 0 } }
+    .reveal section.present .vk-c1 { animation: vkC1 18s infinite; }
+    .reveal section.present .vk-c2 { animation: vkC2 18s infinite; }
+    .reveal section.present .vk-c3 { animation: vkC3 18s infinite; }
+    .reveal section.present .vk-c4 { animation: vkC4 18s infinite; }
+    .reveal section.present .vk-c5 { animation: vkC5 18s infinite; }
+    @keyframes vkC1 { 0%, 19% { opacity: 1 } 21%, 100% { opacity: 0 } }
+    @keyframes vkC2 { 0%, 20% { opacity: 0 } 22%, 35% { opacity: 1 } 37%, 100% { opacity: 0 } }
+    @keyframes vkC3 { 0%, 36% { opacity: 0 } 38%, 49% { opacity: 1 } 51%, 100% { opacity: 0 } }
+    @keyframes vkC4 { 0%, 50% { opacity: 0 } 52%, 67% { opacity: 1 } 69%, 100% { opacity: 0 } }
+    @keyframes vkC5 { 0%, 68% { opacity: 0 } 70%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
+
     /* respect reduced motion: show the end state, no movement */
     @media (prefers-reduced-motion: reduce) {
       .reveal section * { animation: none !important; }
       .q1-ok, .q6-inst, .q6-ready, .q6-v2, .sc-l1, .sc-l2, .sc-l3 { opacity: 1; }
       .talk .b1, .talk .b2, .talk .b3, .rq-c1, .rq-block { opacity: 1; }
+      .vi-siteC, .vi-bbC, .vi-laneC, .vi-apiC, .vi-instC, .vi-c5 { opacity: 1; } .vi-api { transform: none; }
+      .vk-siteC, .vk-bbC, .vk-laneC, .vk-apiC, .vk-lbC, .vk-ldatC, .vk-instAB, .vk-instC, .vk-c5 { opacity: 1; } .vk-api, .vk-lb { transform: none; }
     }
   </style>
 </head>
@@ -852,7 +973,183 @@
     </aside>
   </section>
 
-  <!-- 14. Vision -->
+  <!-- 14. Vision: internal API (control and data paths) -->
+  <section>
+    <h2 style="margin-bottom:0.15em">Our vision: one internal API, every site</h2>
+    <p style="font-size:0.7em;color:var(--navy);margin:0 auto 0.3em;width:94%;line-height:1.3">Engineers deploy their services through one internal API that works the same in every site,
+      and expose them to customers through an external API.</p>
+    <div class="vk-scene">
+      <svg viewBox="0 0 1160 500" role="img" aria-label="Control path: engineers deploy the services, which use the internal API of each site. Data path: customers reach the service instances directly through DNS and the load balancer. Site C joins, the internal API and the load balancer extend to it">
+        <!-- legend -->
+        <line x1="950" y1="64" x2="990" y2="64" stroke="#d32f2f" stroke-width="3" stroke-dasharray="7 5"/><text class="sub" x="998" y="68" style="font-weight:600;fill:#d32f2f">control path: create, change</text>
+        <line x1="950" y1="88" x2="990" y2="88" stroke="#1f5fae" stroke-width="4"/><text class="sub" x="998" y="92" style="font-weight:600;fill:#1f5fae">data path: use</text>
+        <!-- control lanes (dashed) -->
+        <path class="vk-ctl" d="M1040 212 L960 104 L585 104 L585 128 M730 104 L730 128 M585 162 L585 220 L340 316 M585 220 L580 316 M730 162 L660 220 L340 316 M660 220 L580 316" fill="none"/>
+        <path class="vk-ctl vk-laneC" d="M585 220 L820 316 M660 220 L820 316" fill="none"/>
+        <!-- data lanes (solid) -->
+        <path class="vk-dat" d="M136 206 L230 283 M340 300 L340 316 M580 300 L580 316" fill="none"/>
+        <path class="vk-dat vk-ldatC" d="M820 300 L820 316" fill="none"/>
+        <!-- backbone -->
+        <line x1="240" y1="454" x2="690" y2="454" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+        <line class="vk-bbC" x1="690" y1="454" x2="920" y2="454" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+        <text class="sub" x="240" y="472" style="fill:#e5484d;font-weight:600">network backbone</text>
+        <!-- customers -->
+        <circle cx="100" cy="183" r="44" fill="#12324f"/><text class="wht" x="100" y="188" text-anchor="middle">Customers</text>
+        <g class="vk-engAB"><rect x="992" y="134" width="164" height="44" rx="10" fill="#fff" stroke="#d32f2f" stroke-width="2"/><text x="1074.0" y="152" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#d32f2f">deploying service</text><text x="1074.0" y="169" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#d32f2f">offerings to sites A, B</text></g>
+        <g class="vk-custAB"><rect x="4" y="244" width="160" height="44" rx="10" fill="#fff" stroke="#1f5fae" stroke-width="2"/><text x="84" y="262" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1f5fae">consuming services</text><text x="84" y="279" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1f5fae">from sites A, B</text></g>
+        <g class="vk-custABC"><rect x="4" y="244" width="160" height="44" rx="10" fill="#fff" stroke="#1f5fae" stroke-width="2"/><text x="84" y="262" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1f5fae">consuming services</text><text x="84" y="279" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1f5fae">from sites A, B, C</text></g>
+        <g class="vk-availAB"><rect x="14" y="350" width="200" height="44" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="114.0" y="368" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#2e7d32">services available</text><text x="114.0" y="385" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#2e7d32">on sites A, B</text></g>
+        <g class="vk-availABC"><rect x="14" y="350" width="200" height="44" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="114.0" y="368" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#2e7d32">services available</text><text x="114.0" y="385" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#2e7d32">on sites A, B, C</text></g>
+        <g class="vk-engC"><rect x="992" y="134" width="164" height="44" rx="10" fill="#fff" stroke="#d32f2f" stroke-width="2"/>
+          <text x="1074" y="152" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#d32f2f">deploying service</text>
+          <text x="1074" y="169" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#d32f2f">offerings to site C</text></g>
+        <circle cx="1075" cy="240" r="44" fill="#d32f2f"/><text class="wht" x="1075" y="236" text-anchor="middle">Engineers</text><text class="wht" x="1075" y="252" text-anchor="middle" style="font-size:11px;font-weight:400">deploy services</text>
+        <!-- external API and services -->
+        <rect x="230" y="52" width="700" height="44" rx="10" fill="#eef0ff" stroke="#6366f1" stroke-width="2"/>
+        <text class="lbl" x="580" y="79" text-anchor="middle" style="fill:#4338ca">External API · Service Portal</text>
+        <rect x="230" y="112" width="700" height="62" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+        <text class="sub" x="244" y="140" style="font-weight:600">Department</text><text class="sub" x="244" y="156" style="font-weight:600">services</text>
+        <g><rect x="380" y="128" width="120" height="34" rx="8" fill="#fff" stroke="#6366f1" stroke-width="1.6"/><text class="lbl" x="440" y="150" text-anchor="middle" style="font-size:13px">DNS</text></g>
+        <g><rect x="510" y="128" width="150" height="34" rx="8" fill="#1f5fae"/><text class="wht" x="585" y="150" text-anchor="middle">VM as a Service</text></g>
+        <g><rect x="670" y="128" width="120" height="34" rx="8" fill="#7c3aed"/><text class="wht" x="730" y="150" text-anchor="middle">DBaaS</text></g>
+        <g><rect x="800" y="128" width="120" height="34" rx="8" fill="#fff" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="5 4"/><text class="lbl" x="860" y="150" text-anchor="middle" style="font-size:13px">+ new services</text></g>
+        <!-- internal API (stretches to site C) -->
+        <rect class="vk-api" x="230" y="190" width="700" height="60" rx="12" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/>
+        <text class="lbl" x="244" y="216" style="fill:#0f766e;font-size:14px">Unified</text><text class="lbl" x="244" y="234" style="fill:#0f766e;font-size:14px">internal API</text>
+        <g><rect x="380" y="203" width="96" height="34" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text class="lbl" x="428" y="225" text-anchor="middle" style="font-size:12px">Compute</text></g>
+        <g><rect x="482" y="203" width="96" height="34" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text class="lbl" x="530" y="225" text-anchor="middle" style="font-size:12px">Network</text></g>
+        <g><rect x="584" y="203" width="96" height="34" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text class="lbl" x="632" y="225" text-anchor="middle" style="font-size:12px">Storage</text></g>
+        <text class="vk-apiC lbl" x="810" y="226" text-anchor="middle" style="fill:#0f766e;font-size:13px">same contract in site C</text>
+        <!-- DNS / load balancer (adds site C) -->
+        <rect class="vk-lb" x="230" y="266" width="700" height="34" rx="10" fill="#eef0ff" stroke="#6366f1" stroke-width="2"/>
+        <text class="lbl" x="244" y="288" style="fill:#4338ca;font-size:13px">DNS / load balancer</text>
+        <text class="vk-lbC lbl" x="820" y="288" text-anchor="middle" style="fill:#4338ca;font-size:13px">+ site C</text>
+        <!-- sites -->
+        <g>
+          <rect x="230" y="316" width="220" height="120" rx="14" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+          <text class="lbl" x="244" y="338">Site A</text>
+          <g fill="#cbd5e1"><rect x="244" y="348" width="36" height="76" rx="4"/><rect x="286" y="348" width="36" height="76" rx="4"/></g>
+          <g class="vk-instAB"><rect x="330" y="348" width="52" height="76" rx="6" fill="#1f5fae"/><text class="wht" x="356" y="390" text-anchor="middle" style="font-size:12px">VM</text>
+            <rect x="388" y="348" width="52" height="76" rx="6" fill="#7c3aed"/><text class="wht" x="414" y="390" text-anchor="middle" style="font-size:12px">DB</text></g>
+        </g>
+        <g>
+          <rect x="470" y="316" width="220" height="120" rx="14" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+          <text class="lbl" x="484" y="338">Site B</text>
+          <g fill="#cbd5e1"><rect x="484" y="348" width="36" height="76" rx="4"/><rect x="526" y="348" width="36" height="76" rx="4"/></g>
+          <g class="vk-instAB"><rect x="570" y="348" width="52" height="76" rx="6" fill="#1f5fae"/><text class="wht" x="596" y="390" text-anchor="middle" style="font-size:12px">VM</text>
+            <rect x="628" y="348" width="52" height="76" rx="6" fill="#7c3aed"/><text class="wht" x="654" y="390" text-anchor="middle" style="font-size:12px">DB</text></g>
+        </g>
+        <g class="vk-siteC">
+          <rect x="710" y="316" width="220" height="120" rx="14" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+          <text class="lbl" x="724" y="338">Site C</text>
+          <g fill="#cbd5e1"><rect x="724" y="348" width="36" height="76" rx="4"/><rect x="766" y="348" width="36" height="76" rx="4"/></g>
+          <g class="vk-instC"><rect x="810" y="348" width="52" height="76" rx="6" fill="#1f5fae"/><text class="wht" x="836" y="390" text-anchor="middle" style="font-size:12px">VM</text>
+            <rect x="868" y="348" width="52" height="76" rx="6" fill="#7c3aed"/><text class="wht" x="894" y="390" text-anchor="middle" style="font-size:12px">DB</text></g>
+        </g>
+        <g class="vk-join"><rect x="760" y="296" width="120" height="24" rx="12" fill="#e5484d"/><text class="wht" x="820" y="313" text-anchor="middle" style="font-size:12px">joins the network</text></g>
+        <!-- control requests (teal) -->
+        <circle class="vk-dot k vk-cV" cx="0" cy="0" r="6"/><circle class="vk-dot k vk-cD d2" cx="0" cy="0" r="6"/>
+        <circle class="vk-dot k vk-vA" cx="0" cy="0" r="6"/><circle class="vk-dot k vk-vB d2" cx="0" cy="0" r="6"/>
+        <circle class="vk-dot k vk-dA d3" cx="0" cy="0" r="6"/><circle class="vk-dot k vk-dB" cx="0" cy="0" r="6"/>
+        <circle class="vk-dot kc vk-cV" cx="0" cy="0" r="6"/><circle class="vk-dot kc vk-cD d2" cx="0" cy="0" r="6"/>
+        <circle class="vk-dot kc vk-vC" cx="0" cy="0" r="6"/><circle class="vk-dot kc vk-dC d2" cx="0" cy="0" r="6"/>
+        <!-- data requests (indigo) -->
+        <circle class="vk-dot u vk-uA" cx="0" cy="0" r="6"/><circle class="vk-dot u vk-uB d2" cx="0" cy="0" r="6"/><circle class="vk-dot u vk-uA d3" cx="0" cy="0" r="6"/>
+        <circle class="vk-dot uc vk-uC d2" cx="0" cy="0" r="6"/>
+        <!-- captions -->
+        <text class="vk-cap vk-c1" x="680" y="494" text-anchor="middle">Control path: the services deploy to sites A and B through the internal API</text>
+        <text class="vk-cap vk-c2" x="680" y="494" text-anchor="middle">Data path: customers use them through DNS and the load balancer, straight to the sites</text>
+        <text class="vk-cap vk-c3" x="680" y="494" text-anchor="middle">Site C joins the network, and the internal API stretches to it with the same contract</text>
+        <text class="vk-cap vk-c4" x="680" y="494" text-anchor="middle">Control path: the services deploy to site C through the same API</text>
+        <text class="vk-cap vk-c5" x="680" y="494" text-anchor="middle">The load balancer adds site C, and customers are served there too</text>
+      </svg>
+    </div>
+    <aside class="notes">
+      Two paths, as in Google's Borg. The control path creates and changes things: engineers deploy and change their services,
+      and each service's controller calls the internal API of each site (Borg: jobs are submitted by RPC to the Borgmaster of a cell).
+      The data path is where customers use the service: DNS and the load balancer send them straight to the instances
+      (Borg: tasks are found by name and load balancers route to them). Running instances keep serving even if the internal
+      API is down. When site C joins, the internal API extends to it, the services deploy there, and the load balancer adds it.
+    </aside>
+  </section>
+
+  <!-- 14b. Vision: internal API, single path (hidden backup; remove data-visibility to show) -->
+  <section data-visibility="hidden">
+    <h2 style="margin-bottom:0.15em">Our vision: one internal API, every site</h2>
+    <p style="font-size:0.7em;color:var(--navy);margin:0 auto 0.3em;width:94%;line-height:1.3">Engineers deploy their services through one internal API that works the same in every site,
+      and expose them to customers through an external API.</p>
+    <div class="vi-scene">
+      <svg viewBox="0 0 1160 460" role="img" aria-label="VM as a Service and Database run on the unified internal API in sites A and B; site C joins the network, the internal API stretches to site C, both services deploy there and customers are served from all three sites">
+        <!-- lanes -->
+        <path class="lane" d="M580 38 L580 52" fill="none"/>
+        <path class="lane" d="M585 162 L585 220 L340 290 M585 220 L580 290 M730 162 L660 220 L340 290 M660 220 L580 290" fill="none"/>
+        <path class="lane vi-laneC" d="M585 220 L820 290 M660 220 L820 290" fill="none"/>
+        <!-- backbone -->
+        <line x1="240" y1="428" x2="690" y2="428" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+        <line class="vi-bbC" x1="690" y1="428" x2="920" y2="428" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+        <text class="sub" x="240" y="446" style="fill:#e5484d;font-weight:600">network backbone</text>
+        <!-- consumption -->
+        <rect x="480" y="8" width="200" height="30" rx="15" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+        <text class="lbl" x="580" y="28" text-anchor="middle">Customers</text>
+        <rect x="230" y="52" width="700" height="44" rx="10" fill="#eef0ff" stroke="#6366f1" stroke-width="2"/>
+        <text class="lbl" x="580" y="79" text-anchor="middle" style="fill:#4338ca">External API · Service Portal</text>
+        <rect x="230" y="112" width="700" height="62" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+        <text class="sub" x="244" y="140" style="font-weight:600">Department</text><text class="sub" x="244" y="156" style="font-weight:600">services</text>
+        <g><rect x="380" y="128" width="120" height="34" rx="8" fill="#fff" stroke="#6366f1" stroke-width="1.6"/><text class="lbl" x="440" y="150" text-anchor="middle" style="font-size:13px">DNS</text></g>
+        <g><rect x="510" y="128" width="150" height="34" rx="8" fill="#1f5fae"/><text class="wht" x="585" y="150" text-anchor="middle">VM as a Service</text></g>
+        <g><rect x="670" y="128" width="120" height="34" rx="8" fill="#7c3aed"/><text class="wht" x="730" y="150" text-anchor="middle">Database</text></g>
+        <g><rect x="800" y="128" width="120" height="34" rx="8" fill="#fff" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="5 4"/><text class="lbl" x="860" y="150" text-anchor="middle" style="font-size:13px">+ new services</text></g>
+        <!-- internal API (stretches to site C) -->
+        <rect class="vi-api" x="230" y="190" width="700" height="60" rx="12" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/>
+        <text class="lbl" x="244" y="216" style="fill:#0f766e;font-size:14px">Unified</text><text class="lbl" x="244" y="234" style="fill:#0f766e;font-size:14px">internal API</text>
+        <g><rect x="380" y="203" width="96" height="34" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text class="lbl" x="428" y="225" text-anchor="middle" style="font-size:12px">Compute</text></g>
+        <g><rect x="482" y="203" width="96" height="34" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text class="lbl" x="530" y="225" text-anchor="middle" style="font-size:12px">Network</text></g>
+        <g><rect x="584" y="203" width="96" height="34" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text class="lbl" x="632" y="225" text-anchor="middle" style="font-size:12px">Storage</text></g>
+        <text class="vi-apiC lbl" x="810" y="226" text-anchor="middle" style="fill:#0f766e;font-size:13px">same contract in site C</text>
+        <!-- sites -->
+        <g>
+          <rect x="230" y="290" width="220" height="120" rx="14" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+          <text class="lbl" x="244" y="312">Site A</text>
+          <g fill="#cbd5e1"><rect x="244" y="322" width="36" height="76" rx="4"/><rect x="286" y="322" width="36" height="76" rx="4"/></g>
+          <g class="vi-inst"><rect x="330" y="322" width="52" height="76" rx="6" fill="#1f5fae"/><text class="wht" x="356" y="364" text-anchor="middle" style="font-size:12px">VM</text>
+            <rect x="388" y="322" width="52" height="76" rx="6" fill="#7c3aed"/><text class="wht" x="414" y="364" text-anchor="middle" style="font-size:12px">DB</text></g>
+        </g>
+        <g>
+          <rect x="470" y="290" width="220" height="120" rx="14" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+          <text class="lbl" x="484" y="312">Site B</text>
+          <g fill="#cbd5e1"><rect x="484" y="322" width="36" height="76" rx="4"/><rect x="526" y="322" width="36" height="76" rx="4"/></g>
+          <g class="vi-inst"><rect x="570" y="322" width="52" height="76" rx="6" fill="#1f5fae"/><text class="wht" x="596" y="364" text-anchor="middle" style="font-size:12px">VM</text>
+            <rect x="628" y="322" width="52" height="76" rx="6" fill="#7c3aed"/><text class="wht" x="654" y="364" text-anchor="middle" style="font-size:12px">DB</text></g>
+        </g>
+        <g class="vi-siteC">
+          <rect x="710" y="290" width="220" height="120" rx="14" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+          <text class="lbl" x="724" y="312">Site C</text>
+          <g fill="#cbd5e1"><rect x="724" y="322" width="36" height="76" rx="4"/><rect x="766" y="322" width="36" height="76" rx="4"/></g>
+          <g class="vi-inst vi-instC"><rect x="810" y="322" width="52" height="76" rx="6" fill="#1f5fae"/><text class="wht" x="836" y="364" text-anchor="middle" style="font-size:12px">VM</text>
+            <rect x="868" y="322" width="52" height="76" rx="6" fill="#7c3aed"/><text class="wht" x="894" y="364" text-anchor="middle" style="font-size:12px">DB</text></g>
+        </g>
+        <g class="vi-join"><rect x="760" y="270" width="120" height="24" rx="12" fill="#e5484d"/><text class="wht" x="820" y="287" text-anchor="middle" style="font-size:12px">joins the network</text></g>
+        <!-- requests -->
+        <circle class="vi-dot vi-cV" cx="0" cy="0" r="6"/><circle class="vi-dot vi-cD d2" cx="0" cy="0" r="6"/>
+        <circle class="vi-dot vi-vA" cx="0" cy="0" r="6"/><circle class="vi-dot vi-vB d2" cx="0" cy="0" r="6"/>
+        <circle class="vi-dot vi-dA d3" cx="0" cy="0" r="6"/><circle class="vi-dot vi-dB" cx="0" cy="0" r="6"/>
+        <circle class="vi-dot vi-vC c" cx="0" cy="0" r="6"/><circle class="vi-dot vi-dC c d2" cx="0" cy="0" r="6"/>
+        <!-- captions -->
+        <text class="vi-cap vi-c1" x="680" y="452" text-anchor="middle">VM as a Service and Database run on the unified internal API in sites A and B</text>
+        <text class="vi-cap vi-c2" x="680" y="452" text-anchor="middle">Site C joins the network</text>
+        <text class="vi-cap vi-c3" x="680" y="452" text-anchor="middle">The unified internal API stretches to site C, with the same contract</text>
+        <text class="vi-cap vi-c4" x="680" y="452" text-anchor="middle">VM as a Service and Database deploy to site C through the same API</text>
+        <text class="vi-cap vi-c5" x="680" y="452" text-anchor="middle">Customers are served through site C as well</text>
+      </svg>
+    </div>
+    <aside class="notes">
+      Department services such as VM as a Service and Database consume only the unified internal API, never a site directly.
+      When site C joins the network, the internal API is extended to it with the same contract; the existing services then
+      deploy to site C through the same calls, and customers are served from all three sites without changing anything.
+    </aside>
+  </section>
+
+  <!-- 15. Vision: one map -->
   <section>
     <h2 style="margin-bottom:0.2em">Our vision: every service on one map</h2>
     <p style="font-size:0.85em;color:var(--navy);margin:0 auto 0.4em;width:94%;line-height:1.3">Every service is recorded and tracked in one place, so we always know where each one stands
@@ -862,42 +1159,6 @@
     <aside class="notes">
       The goal: one map of every service and deployment, its level, and the checks that block the next level.
       Instead of debating where to invest, we see the highest risks first and fix them.
-    </aside>
-  </section>
-
-  <!-- 15. More info -->
-  <section>
-    <h2 style="margin-bottom:0.35em">More info</h2>
-    <div class="cards info">
-      <div class="card"><h3>Principles</h3>
-        <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles">Repository</a></p>
-        <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/quality-goals">Quality goals</a></p>
-        <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/decisions">Decisions (ADRs)</a></p></div>
-      <div class="card"><h3>Scorecard</h3>
-        <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/scorecard">Guide and check catalog</a></p>
-        <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/scorecard/examples/hcp-kubevirt-platform">HCP + KubeVirt example</a></p></div>
-      <div class="card"><h3>SLA framework</h3>
-        <p><a href="https://github.com/Idan-Maimon/sla-framework">Repository</a></p>
-        <p><a href="https://idan-maimon.github.io/sla-framework/presentation/">Presentation</a></p></div>
-    </div>
-    <div class="cards info" style="margin-top:0.5em">
-      <div class="card src aws"><h3>AWS</h3>
-        <p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/">Well-Architected Framework</a></p>
-        <p><a href="https://aws.amazon.com/blogs/architecture/using-cloud-fitness-functions-to-drive-evolutionary-architecture/">Cloud fitness functions</a></p>
-        <p><a href="https://d1.awsstatic.com/events/Summits/reinvent2022/ARC204_Scaling-AWS-Well-Architected-Reviews-through-the-enterprise.pdf">Scaling Well-Architected reviews</a></p></div>
-      <div class="card src gcp"><h3>Google</h3>
-        <p><a href="https://docs.cloud.google.com/architecture/framework">Google Cloud Architecture Framework</a></p>
-        <p><a href="https://sre.google/sre-book/service-level-objectives/">SRE book: Service Level Objectives</a></p>
-        <p><a href="https://sre.google/workbook/implementing-slos/">SRE workbook: Implementing SLOs</a></p></div>
-      <div class="card src other"><h3>Standards and methods</h3>
-        <p><a href="https://www.iso.org/obp/ui/#iso:std:iso-iec:25010:ed-2:v1:en">ISO/IEC 25010:2023 quality model</a></p>
-        <p><a href="https://quality.arc42.org">Q42: arc42 quality model</a></p>
-        <p><a href="https://www.sei.cmu.edu/documents/629/2000_005_001_13706.pdf">SEI ATAM</a></p>
-        <p><a href="https://www.thoughtworks.com/insights/articles/fitness-function-driven-development">Fitness function-driven development</a></p></div>
-    </div>
-    <aside class="notes">
-      Our own material on top; the sources it builds on below: AWS Well-Architected and fitness functions, Google's
-      Architecture Framework and SRE practice for SLOs, and the standards and methods behind the quality model and scenarios.
     </aside>
   </section>
 
