@@ -185,7 +185,7 @@
     .reveal section.present .q2-slo { animation: q2slo 9s infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes q2slo { 0%, 33% { transform: scale(1) } 38% { transform: scale(1.06) } 43%, 100% { transform: scale(1) } }
 
-    /* QG3 noisy neighbour, 8s */
+    /* QG3 noisy neighbor, 8s */
     .bar { transform-box: fill-box; transform-origin: bottom; }
     .reveal section.present .q3-a { animation: q3wob 2.4s ease-in-out infinite alternate; }
     .reveal section.present .q3-c { animation: q3wob 2.9s ease-in-out infinite alternate-reverse; }
@@ -442,7 +442,7 @@
       <div class="qg-text">
         <p class="statement">Every service protects its data and its access by default, and can account for every action taken on it.</p>
         <ul>
-          <li><b>QG1.1</b> Zero trust: every call authenticated and authorised</li>
+          <li><b>QG1.1</b> Zero trust: every call authenticated and authorized</li>
           <li><b>QG1.2</b> Encrypted in transit and at rest</li>
           <li><b>QG1.5</b> No secrets in code, images or git</li>
         </ul>
@@ -615,9 +615,9 @@
     <div class="qg-head"><span class="qg-id">QG6</span><h2>Consumability</h2><span class="tag built">Built-in · scorecard</span></div>
     <div class="qg-body">
       <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="A consumer finds a database in the catalogue, provisions it and gets a ready instance without a ticket">
+        <svg viewBox="0 0 600 340" role="img" aria-label="A consumer finds a database in the catalog, provisions it and gets a ready instance without a ticket">
           <rect x="20" y="20" width="290" height="300" rx="14" fill="#fff" stroke="#c7d1de" stroke-width="2"/>
-          <text class="lbl" x="40" y="52">Service catalogue</text>
+          <text class="lbl" x="40" y="52">Service catalog</text>
           <rect class="box" x="38" y="70" width="254" height="56" rx="10"/><text class="lbl" x="52" y="103">Database</text>
           <rect x="196" y="84" width="84" height="28" rx="14" fill="#1f5fae"/><text class="wht" x="238" y="103" text-anchor="middle">Provision</text>
           <rect class="box" x="38" y="140" width="254" height="56" rx="10"/><text class="lbl" x="52" y="173">Object storage</text>
@@ -639,7 +639,7 @@
         <p class="statement">A consumer can find, understand and use any service without help from the team that runs it.</p>
         <ul>
           <li><b>QG6.1</b> Self-service: no tickets for routine operations</li>
-          <li><b>QG6.2</b> Listed in the catalogue with docs, API reference, examples and SLO</li>
+          <li><b>QG6.2</b> Listed in the catalog with docs, API reference, examples and SLO</li>
           <li><b>QG6.5</b> Invalid requests rejected with a message that says how to fix them</li>
           <li><b>QG6.6</b> Stable, standard interface: versioned API, no breaking changes</li>
         </ul>
@@ -665,7 +665,7 @@
           <rect class="q7-b k5" x="254" y="120" width="50" height="64" rx="8" fill="#e5712f" stroke="#e5712f" stroke-width="2"/>
           <rect class="q7-b6" x="310" y="120" width="50" height="64" rx="8" fill="#e5712f" stroke="#e5712f" stroke-width="2"/>
           <g class="q7-a" fill="#1f5fae" stroke="#1f5fae" stroke-width="2"><rect x="198" y="120" width="50" height="64" rx="8"/><rect x="254" y="120" width="50" height="64" rx="8"/></g>
-          <path d="M30 196 h330" stroke="#1f5fae" stroke-width="3"/><text class="sub" x="30" y="216">Team A owns these 6 · tagged: owner, cost centre</text>
+          <path d="M30 196 h330" stroke="#1f5fae" stroke-width="3"/><text class="sub" x="30" y="216">Team A owns these 6 · tagged: owner, cost center</text>
           <text class="q7-lbl1" x="198" y="102" style="font-size:14px;font-weight:700;fill:#e5712f">Team B uses unclaimed capacity</text>
           <text class="q7-lbl2" x="150" y="102" style="font-size:14px;font-weight:700;fill:#1f5fae">Team A needs it back: reclaimed</text>
           <g transform="translate(30,256)">
@@ -679,7 +679,7 @@
       <div class="qg-text">
         <p class="statement">Every unit of capacity is attributed to an owner, justified by business value and right-sized. Cost is visible to those who create it.</p>
         <ul>
-          <li><b>QG7.1</b> Every resource tagged with owner, cost centre and environment</li>
+          <li><b>QG7.1</b> Every resource tagged with owner, cost center and environment</li>
           <li><b>QG7.2</b> Opportunism: unclaimed capacity can be used by others until the owner takes it back</li>
           <li><b>QG7.3</b> Cost visibility: monthly report with right-sizing recommendations</li>
         </ul>
@@ -707,13 +707,13 @@
           <rect class="q8-m3" x="320" y="134" width="85" height="34" rx="6" fill="#1f5fae"/>
           <g class="q8-offlbl"><text x="362" y="170" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#5f6b7a">powered down</text>
             <text x="502" y="170" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#5f6b7a">powered down</text></g>
-          <text class="sub" x="20" y="300">Same workloads, fewer hosts: utilisation up, energy down</text>
+          <text class="sub" x="20" y="300">Same workloads, fewer hosts: utilization up, energy down</text>
         </svg>
       </div>
       <div class="qg-text">
-        <p class="statement">Our energy and hardware footprint goes down as utilisation goes up.</p>
+        <p class="statement">Our energy and hardware footprint goes down as utilization goes up.</p>
         <ul>
-          <li><b>QG8.1</b> Utilisation targets met and reported</li>
+          <li><b>QG8.1</b> Utilization targets met and reported</li>
           <li><b>QG8.3</b> Hardware lifecycle: refresh decided on energy as well as cost</li>
           <li><b>QG8.5</b> All data under a lifecycle policy</li>
         </ul>
@@ -808,7 +808,7 @@
       <li class="fragment">Decide QG8 Sustainability and the server life cycle</li>
       <li class="fragment">Calibrate the <code>N</code> targets in the quality goal measures</li>
       <li class="fragment">Pilot the scorecard on the HCP + KubeVirt platform</li>
-      <li class="fragment">Automate: check catalogue as data, scoring script, Grafana dashboards and alerts</li>
+      <li class="fragment">Automate: check catalog as data, scoring script, Grafana dashboards and alerts</li>
       <li class="fragment">Then a Claude skill for onboarding, reviews and explanations</li>
     </ul>
   </section>
@@ -822,7 +822,7 @@
         <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/quality-goals">Quality goals</a></p>
         <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/decisions">Decisions (ADRs)</a></p></div>
       <div class="card"><h3>Scorecard</h3>
-        <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/scorecard">Guide and check catalogue</a></p>
+        <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/scorecard">Guide and check catalog</a></p>
         <p><a href="https://github.com/Idan-Maimon/cloud-architecture-principles/tree/main/docs/scorecard/examples/hcp-kubevirt-platform">HCP + KubeVirt example</a></p></div>
       <div class="card"><h3>SLA framework</h3>
         <p><a href="https://github.com/Idan-Maimon/sla-framework">Repository</a></p>

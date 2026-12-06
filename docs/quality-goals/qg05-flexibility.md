@@ -10,7 +10,7 @@ Every service and infrastructure component depends only on the *capability* it c
 ## Why it matters
 
 - No lock-in to a vendor, hypervisor, cloud or hardware generation.
-- Freedom to change cost, sovereignty, licensing or sourcing strategy without a migration programme.
+- Freedom to change cost, sovereignty, licensing or sourcing strategy without a migration program.
 - Technology can be renewed one layer at a time instead of all at once.
 
 ## Quality Scenarios

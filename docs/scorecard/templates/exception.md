@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | **Status** | Proposed / Approved / Expired |
-| **Check** | `<QG7.2 Opportunism>` ([catalogue](../check-catalogue.md)) |
+| **Check** | `<QG7.2 Opportunism>` ([catalog](../check-catalogue.md)) |
 | **Deployments** | `<all / site-c/cluster-03>` |
 | **Risk accepted** | `<High / Medium / Low, from the check's level>` |
 | **Approved by** | `<section leader>` |

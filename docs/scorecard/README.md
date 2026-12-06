@@ -18,7 +18,7 @@ exist and are watched, and covers everything else.
 
 ```mermaid
 flowchart LR
-    QG["Quality goals<br/>(scenarios)"] --> CAT["Check catalogue<br/>one check per scenario"]
+    QG["Quality goals<br/>(scenarios)"] --> CAT["Check catalog<br/>one check per scenario"]
     CAT --> RUN["Checks run<br/>policy · CI · metrics · review"]
     RUN --> DEP["Level per<br/>deployment"]
     DEP --> SVC["Level per service<br/>= weakest production deployment"]
@@ -35,7 +35,7 @@ flowchart LR
 | **Silver** | Operable and secure: runs safely day to day | 16 | **Medium risk** |
 | **Gold** | Resilient and portable: survives failures, moves between sites | 8 | **Low risk** |
 
-Which check sits at which level, and where its result comes from: **[check catalogue](check-catalogue.md)**.
+Which check sits at which level, and where its result comes from: **[check catalog](check-catalogue.md)**.
 
 ## Rules
 
@@ -83,7 +83,7 @@ Reviews happen before a new service goes to production, after a major change, an
 
 | What | Where |
 |---|---|
-| Levels, rules and the check catalogue | Here |
+| Levels, rules and the check catalog | Here |
 | Each service's profile, review results and exceptions | The service's own repository, next to its SLO document and architecture docs |
 | Policies, pipeline templates and alert rules that implement the checks | Platform repositories |
 | The job that calculates levels | Platform tooling |

@@ -1,6 +1,6 @@
 # Requirements
 
-A requirement is a **business operation** a cloud service delivers, not how it is built. How a service fulfils these operations is an architecture decision; how well it fulfils them is a [quality goal](../quality-goals/README.md).
+A requirement is a **business operation** a cloud service delivers, not how it is built. How a service fulfills these operations is an architecture decision; how well it fulfills them is a [quality goal](../quality-goals/README.md).
 
 Every cloud service in the private cloud (compute, storage, database, Kubernetes, messaging, and so on) must offer these operations through a self-service API:
 

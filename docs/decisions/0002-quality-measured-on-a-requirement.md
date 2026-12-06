@@ -32,7 +32,7 @@ cost, how easy it is to change), and cannot be counted as good and bad events.
 
 ## Consequences
 
-- SLOs are organised by requirement, not by quality: the business asks "how is my upgrade doing?",
+- SLOs are organized by requirement, not by quality: the business asks "how is my upgrade doing?",
   not "how is our performance efficiency?".
 - Built-in qualities are checked continuously in pipelines, admission policy and scorecards, not
   reported monthly.

@@ -45,7 +45,7 @@ R5 Use covers the instance itself once provisioned (for example, "my VM keeps ru
 
 ## What this means in practice
 
-1. **Organise SLOs by operation, not by quality.** The business asks "how is my upgrade doing?", not "how is our performance efficiency?".
+1. **Organize SLOs by operation, not by quality.** The business asks "how is my upgrade doing?", not "how is our performance efficiency?".
 2. **Targets come from data.** SLO numbers are set per operation from measured performance, following the SLA framework, not from a fixed table per quality.
 3. **Built-in qualities are checked continuously, not reported monthly.** They live in pipelines, admission policy and scorecards, and fail fast when broken.
 4. **Every cell has an owner.** An empty cell means a quality nobody checks for that operation.

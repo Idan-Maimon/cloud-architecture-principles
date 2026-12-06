@@ -40,7 +40,7 @@ Every place the service runs. Production deployments decide the service's level.
 | SLO document and error budget policy | `<link>` |
 | Architecture documentation (arc42) | `<link>` |
 | Repository | `<link>` |
-| Catalogue entry | `<link>` |
+| Catalog entry | `<link>` |
 
 ## Not applicable
 
@@ -60,7 +60,7 @@ Failed checks accepted for now. Each one is an [exception ADR](exception.md) wit
 
 ## Review results
 
-Results of the checks marked *(review)* in the [catalogue](../check-catalogue.md), from the last
+Results of the checks marked *(review)* in the [catalog](../check-catalogue.md), from the last
 [scorecard review](../review-guide.md).
 
 | Check | Deployment | Result | Evidence | Date |
@@ -68,6 +68,6 @@ Results of the checks marked *(review)* in the [catalogue](../check-catalogue.md
 | QG2.2 Failure containment | `<site-a/cluster-01>` | `<pass / fail>` | `<link>` | |
 | QG2.3 Component failure | | | | |
 | QG2.6 Overload | `<service>` | | | |
-| QG3.4 Noisy neighbour | `<service>` | | | |
+| QG3.4 Noisy neighbor | `<service>` | | | |
 | QG6.4 Time to first use | `<service>` | | | |
 | QG6.5 Error protection | `<service>` | | | |

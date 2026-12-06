@@ -21,12 +21,12 @@ its SLO document, and the current scorecard.
 |---|---|---|---|
 | 1 | **Service overview** | 20 min | The service owner presents what the service does, its users, its deployments and its critical dependencies |
 | 2 | **Rate the scenarios** | 45 min | For each scenario that applies, rate **importance** to the business and **difficulty** to achieve: High, Medium or Low. This is the utility tree |
-| 3 | **Walk the review checks** | 90 min | Go through every check marked *(review)* in the [catalogue](check-catalogue.md) and record pass or fail with evidence |
-| 4 | **Analyse High/High scenarios** | 60 min | For each scenario rated High importance and High difficulty, ask how the architecture achieves it. Record **risks**, **sensitivity points** (a decision that a scenario depends on) and **tradeoffs** (a decision that helps one quality and hurts another) |
+| 3 | **Walk the review checks** | 90 min | Go through every check marked *(review)* in the [catalog](check-catalogue.md) and record pass or fail with evidence |
+| 4 | **Analyze High/High scenarios** | 60 min | For each scenario rated High importance and High difficulty, ask how the architecture achieves it. Record **risks**, **sensitivity points** (a decision that a scenario depends on) and **tradeoffs** (a decision that helps one quality and hurts another) |
 | 5 | **Wrap up** | 25 min | Agree the outputs below |
 
 The checks marked *(review)* today: QG2.2 Failure containment, QG2.3 Component failure, QG2.6 Overload,
-QG3.4 Noisy neighbour, QG6.4 Time to first use, QG6.5 Error protection.
+QG3.4 Noisy neighbor, QG6.4 Time to first use, QG6.5 Error protection.
 
 ## Outputs
 

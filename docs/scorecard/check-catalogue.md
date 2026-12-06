@@ -1,4 +1,4 @@
-# Check Catalogue
+# Check Catalog
 
 Every [quality goal](../quality-goals/README.md) scenario has **one check**. A check passes or fails,
 and its level decides how serious a failure is. How levels and ranking work: [the scorecard guide](README.md).
@@ -48,7 +48,7 @@ Targets marked `N` come from the scenario's measure and are still to be calibrat
 | QG3.1 | Data-plane latency | Data-plane latency is measured against a published target (SLO or benchmark) | Service | Metrics | Silver |
 | QG3.2 | Lifecycle latency | The duration of each operation (R1–R4) is measured against a published target | Service | Metrics | Silver |
 | QG3.3 | Capacity | Capacity limits are published, and alerts fire at N% of each limit | Deployment | Alert rules | Silver |
-| QG3.4 | Noisy neighbour | A noisy-neighbour test kept other tenants' p99 within N% | Service | Load test record *(review)* | Gold |
+| QG3.4 | Noisy neighbor | A noisy-neighbor test kept other tenants' p99 within N% | Service | Load test record *(review)* | Gold |
 
 ## QG4 Operability
 
@@ -71,7 +71,7 @@ Targets marked `N` come from the scenario's measure and are still to be calibrat
 | ID | Scenario | Check passes when… | Scope | Signal | Level |
 |---|---|---|---|---|---|
 | QG6.1 | Self-service | R1–R4 are available through API, CLI or portal, and no routine-operation tickets were opened last quarter | Service | Ticketing system | Bronze |
-| QG6.2 | Discoverability | The service is listed in the central catalogue with documentation, API reference, examples and SLO | Service | Service catalogue | Bronze |
+| QG6.2 | Discoverability | The service is listed in the central catalog with documentation, API reference, examples and SLO | Service | Service catalog | Bronze |
 | QG6.3 | Functional correctness | A published conformance suite passes before every release | Service | CI pipeline | Gold |
 | QG6.4 | Time to first use | A new consumer, using only the documentation, gets a working instance within N minutes | Service | Test record *(review)* | Gold |
 | QG6.5 | Error protection | Validation errors say how to fix the request | Service | API tests *(review)* | Silver |
@@ -81,7 +81,7 @@ Targets marked `N` come from the scenario's measure and are still to be calibrat
 
 | ID | Scenario | Check passes when… | Scope | Signal | Level |
 |---|---|---|---|---|---|
-| QG7.1 | Attribution | Admission policy rejects resources without owner, cost-centre and environment labels | Deployment | Policy compliance | Bronze |
+| QG7.1 | Attribution | Admission policy rejects resources without owner, cost-center and environment labels | Deployment | Policy compliance | Bronze |
 | QG7.2 | Opportunism | At least N% of unclaimed capacity is offered for opportunistic use | Deployment | Capacity metrics | Gold |
 | QG7.3 | Cost visibility | A monthly report per service and department is published, with right-sizing recommendations | Service | Cost report | Silver |
 

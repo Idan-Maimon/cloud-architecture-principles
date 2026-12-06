@@ -17,7 +17,7 @@ Every service protects its data and its access by default, and can account for e
 
 | ID | Scenario | Stimulus | Expected response | Measure |
 |---|---|---|---|---|
-| QG1.1 | Zero trust | A request reaches a service, from inside or outside the network | The request is authenticated and authorised before it is served | 100% of calls authenticated; 0 trust based on network location |
+| QG1.1 | Zero trust | A request reaches a service, from inside or outside the network | The request is authenticated and authorized before it is served | 100% of calls authenticated; 0 trust based on network location |
 | QG1.2 | Encryption | Data is transmitted or stored | It is encrypted with platform-managed keys | TLS 1.2+ in transit; 100% encrypted at rest |
 | QG1.3 | Audit | An administrative or data-plane action is performed | It is recorded with who, what and when, in an immutable log | 100% of actions logged; retained ≥ N months |
 | QG1.4 | Least privilege | A user or workload is granted access | It receives only the permissions it needs, for a limited time | 0 standing admin privileges; access reviewed every N months |
@@ -34,7 +34,7 @@ Every service protects its data and its access by default, and can account for e
 
 ## Review Checklist
 
-- Is every endpoint authenticated and authorised through the platform identity provider?
+- Is every endpoint authenticated and authorized through the platform identity provider?
 - Is all data encrypted in transit and at rest?
 - Are all actions audit-logged to the central, immutable log?
 - Are there any secrets in code, images or repositories?

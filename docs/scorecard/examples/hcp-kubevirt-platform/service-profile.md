@@ -41,7 +41,7 @@ provisions, scales, upgrades and removes them.
 | SLO document and error budget policy | [SLA framework example](https://github.com/Idan-Maimon/sla-framework/tree/main/examples/hcp-kubevirt-platform) |
 | Architecture documentation (arc42) | *(internal)* |
 | Repository | *(internal)* |
-| Catalogue entry | *(internal)* |
+| Catalog entry | *(internal)* |
 
 ## Not applicable
 
@@ -63,6 +63,6 @@ provisions, scales, upgrades and removes them.
 | QG2.2 Failure containment | site-b, site-c | fail | No exercise yet | 2026-11-19 |
 | QG2.3 Component failure | all | pass | Node and worker VM failure tests | 2026-10-02 |
 | QG2.6 Overload | service | fail | No load test yet | 2026-11-19 |
-| QG3.4 Noisy neighbour | service | fail | No test yet | 2026-11-19 |
+| QG3.4 Noisy neighbor | service | fail | No test yet | 2026-11-19 |
 | QG6.4 Time to first use | service | fail | Not measured | 2026-11-19 |
 | QG6.5 Error protection | service | pass | Workflow validation messages reviewed | 2026-11-19 |

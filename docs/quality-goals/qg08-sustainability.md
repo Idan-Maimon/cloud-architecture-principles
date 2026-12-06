@@ -7,11 +7,11 @@
 
 ## Statement
 
-Our energy and hardware footprint goes down as utilisation goes up. Every service is designed to deliver its outcome with the least energy, hardware and waste.
+Our energy and hardware footprint goes down as utilization goes up. Every service is designed to deliver its outcome with the least energy, hardware and waste.
 
 ## Why it matters
 
-- As owners of the data centres, we carry the full environmental impact of our cloud.
+- As owners of the data centers, we carry the full environmental impact of our cloud.
 - Energy and hardware are a growing share of total cost.
 - Sustainability reporting is increasingly a regulatory and corporate obligation.
 
@@ -19,7 +19,7 @@ Our energy and hardware footprint goes down as utilisation goes up. Every servic
 
 | ID | Scenario | Stimulus | Expected response | Measure |
 |---|---|---|---|---|
-| QG8.1 | Utilisation | The fleet operates normally | Utilisation targets are met and reported | Compute utilisation ≥ N%; reported monthly |
+| QG8.1 | Utilization | The fleet operates normally | Utilization targets are met and reported | Compute utilization ≥ N%; reported monthly |
 | QG8.2 | Idle reclamation | A resource stays idle | It is detected and reclaimed automatically | Reclaimed after N days idle, with owner notice |
 | QG8.3 | Hardware lifecycle | A hardware generation reaches review | Refresh is decided on energy efficiency as well as cost | Performance-per-watt included in every refresh decision |
 | QG8.4 | Energy visibility | A service or department reviews its footprint | Energy use (or an agreed proxy) is visible | Reported per service and department |
@@ -27,7 +27,7 @@ Our energy and hardware footprint goes down as utilisation goes up. Every servic
 
 ## Design Principles
 
-1. **Maximise utilisation.** Consolidate workloads and pack them densely; idle hardware is waste.
+1. **Maximize utilization.** Consolidate workloads and pack them densely; idle hardware is waste.
 2. **Reclaim what is unused.** Detect and remove idle resources, unused images and orphaned volumes automatically.
 3. **Scale with demand.** Scale down as eagerly as scaling up.
 4. **Manage the data lifecycle.** Keep only what is needed, on the most efficient storage tier.
@@ -39,9 +39,9 @@ Our energy and hardware footprint goes down as utilisation goes up. Every servic
 - Does the service scale down when demand drops?
 - Are idle resources detected and reclaimed?
 - Is there a lifecycle policy for all stored data?
-- Is the service's energy or utilisation footprint reported?
+- Is the service's energy or utilization footprint reported?
 - Was energy efficiency considered in hardware choices?
 
 ## Example
 
-The platform consolidates under-used VMs onto fewer hosts overnight and powers down the freed servers, reclaims volumes orphaned for N days, moves logs older than N days to cold storage, and reports utilisation and estimated energy per department every month.
+The platform consolidates under-used VMs onto fewer hosts overnight and powers down the freed servers, reclaims volumes orphaned for N days, moves logs older than N days to cold storage, and reports utilization and estimated energy per department every month.

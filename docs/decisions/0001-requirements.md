@@ -13,7 +13,7 @@ qualities such as reliability or performance have nothing common to be measured 
 ## Decision
 
 1. **A requirement is a business operation** a cloud service delivers, not how it is built. How a
-   service fulfils an operation is an architecture decision; how well it fulfils it is a
+   service fulfills an operation is an architecture decision; how well it fulfills it is a
    [quality goal](../quality-goals/README.md).
 2. Every cloud service provides these five requirements:
 
