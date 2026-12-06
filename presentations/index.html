@@ -48,6 +48,19 @@
     .qg-text li { margin: 0.35em 0; line-height: 1.3; display: grid; grid-template-columns: 3.6em 1fr; }
     .qg-text li b { color: var(--accent); }
     .qg-text .maps { margin-top: 0.8em; font-size: 0.8em; color: var(--muted); border-top: 1px solid #dfe5ee; padding-top: 0.5em; }
+    /* two quality goals per slide */
+    .qg-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; align-items: start; }
+    .qg-half .qg-head { margin-bottom: 0.25em; }
+    .qg-half .qg-head h2 { font-size: 1.05em; }
+    .qg-half .qg-id { font-size: 0.5em; }
+    .qg-half .tag { font-size: 0.36em; }
+    .qg-half .qg-body { flex-direction: column; align-items: stretch; gap: 0.35em; }
+    .qg-half .scene { flex: none; padding: 6px; }
+    .qg-half .scene svg { width: 100%; height: auto; aspect-ratio: 580 / 330; }
+    .qg-half .qg-text { font-size: 0.52em; }
+    .qg-half .qg-text .statement { margin-bottom: 0.35em; }
+    .qg-half .qg-text li { margin: 0.2em 0; }
+    .qg-half .qg-text .maps { margin-top: 0.4em; padding-top: 0.3em; }
 
     /* svg vocabulary */
     .scene text { font-family: "Source Sans Pro", Helvetica, sans-serif; }
@@ -370,15 +383,15 @@
     @keyframes viC4 { 0%, 54% { opacity: 0 } 56%, 70% { opacity: 1 } 72%, 100% { opacity: 0 } }
     @keyframes viC5 { 0%, 71% { opacity: 0 } 73%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
 
-    /* vision v2: control and data paths, 18s */
+    /* vision v2: control and data paths, one step per click (svg class s0..s4) */
     .vk-scene { background: #f7f9fc; border-radius: 16px; padding: 6px 10px; }
     .vk-scene svg { display: block; width: 1030px; height: 444px; margin: 0 auto; }
     .vk-scene text { font-family: "Source Sans Pro", Helvetica, sans-serif; }
+    .vk-driver { display: none; }
     .vk-ctl { stroke: #d32f2f; stroke-width: 2; stroke-dasharray: 7 5; opacity: .55; }
     .vk-dat { stroke: #1f5fae; stroke-width: 3; opacity: .7; }
-    .vk-cap { font-size: 16px; font-weight: 600; fill: var(--navy); opacity: 0; }
-    .vk-dot { offset-rotate: 0deg; opacity: 0; }
-    .vk-dot.k, .vk-dot.kc { fill: #d32f2f; } .vk-dot.u, .vk-dot.uc { fill: #1f5fae; }
+    .vk-dot { offset-rotate: 0deg; }
+    .vk-dot.k, .vk-dot.kc, .vk-dot.q { fill: #d32f2f; } .vk-dot.u, .vk-dot.uc { fill: #1f5fae; }
     .vk-cV { offset-path: path('M1040 212 L960 104 L585 104 L585 128'); }
     .vk-cD { offset-path: path('M1040 212 L960 104 L730 104 L730 128'); }
     .vk-vA { offset-path: path('M585 162 L585 220 L340 326'); }
@@ -387,69 +400,55 @@
     .vk-dA { offset-path: path('M730 162 L660 220 L340 326'); }
     .vk-dB { offset-path: path('M730 162 L660 220 L580 326'); }
     .vk-dC { offset-path: path('M730 162 L660 220 L820 326'); }
+    .vk-qV { offset-path: path('M136 160 L230 74 L585 74 L585 128'); }
+    .vk-qD { offset-path: path('M136 160 L230 74 L730 74 L730 128'); }
     .vk-uA { offset-path: path('M136 206 L230 283 L340 283 L340 330'); }
     .vk-uB { offset-path: path('M136 206 L230 283 L580 283 L580 330'); }
     .vk-uC { offset-path: path('M136 206 L230 283 L820 283 L820 330'); }
-    .reveal section.present .vk-dot.k  { animation: vkMove 1.8s linear infinite, vkCtlAB 18s step-end infinite; }
-    .reveal section.present .vk-dot.kc { animation: vkMove 1.8s linear infinite, vkCtlC 18s step-end infinite; }
-    .reveal section.present .vk-dot.u  { animation: vkMove 2s linear infinite, vkDatAB 18s step-end infinite; }
-    .reveal section.present .vk-dot.uc { animation: vkMove 2s linear infinite, vkDatC 18s step-end infinite; }
-    .reveal section.present .vk-dot.d2 { animation-delay: .6s, 0s; } .reveal section.present .vk-dot.d3 { animation-delay: 1.2s, 0s; }
+    .reveal section.present .vk-dot { animation: vkMove 1.8s linear infinite; }
+    .reveal section.present .vk-dot.u, .reveal section.present .vk-dot.uc { animation-duration: 2s; }
+    .reveal section.present .vk-dot.d2 { animation-delay: .6s; } .reveal section.present .vk-dot.d3 { animation-delay: 1.2s; }
     @keyframes vkMove { from { offset-distance: 0% } to { offset-distance: 100% } }
-    @keyframes vkCtlAB { 0% { opacity: 1 } 18% { opacity: 0 } }
-    @keyframes vkCtlC  { 0% { opacity: 0 } 51% { opacity: 1 } 66% { opacity: 0 } }
-    @keyframes vkDatAB { 0% { opacity: 0 } 20% { opacity: 1 } 97% { opacity: 0 } }
-    @keyframes vkDatC  { 0% { opacity: 0 } 75% { opacity: 1 } 97% { opacity: 0 } }
-    .vk-instAB, .vk-instC { transform-box: fill-box; transform-origin: center; opacity: 0; }
-    .reveal section.present .vk-instAB { animation: vkInstAB 18s infinite; }
-    @keyframes vkInstAB { 0%, 9% { opacity: 0; transform: scale(.4) } 13%, 97% { opacity: 1; transform: none } 99%, 100% { opacity: 0 } }
-    .reveal section.present .vk-instC { animation: vkInstC 18s infinite; }
-    @keyframes vkInstC { 0%, 60% { opacity: 0; transform: scale(.4) } 64%, 97% { opacity: 1; transform: none } 99%, 100% { opacity: 0 } }
+    /* everything that changes between steps fades */
+    .vk-dot, .vk-instAB, .vk-instC, .vk-siteC, .vk-bbC, .vk-join, .vk-apiC, .vk-laneC, .vk-lbC, .vk-ldatC,
+    .vk-engAB, .vk-engC, .vk-custReq, .vk-custAB, .vk-custABC, .vk-availAB, .vk-availABC, .vk-cap {
+      opacity: 0; transition: opacity .5s ease; }
+    .vk-instAB, .vk-instC { transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .5s ease, transform .5s ease; }
+    .vk-api, .vk-lb { transform-box: fill-box; transform-origin: left center; transform: scaleX(0.657); transition: transform 1.2s ease; }
     .vk-siteC { opacity: .18; }
-    .reveal section.present .vk-siteC { animation: vkSiteC 18s infinite; }
-    @keyframes vkSiteC { 0%, 36% { opacity: .18 } 40%, 97% { opacity: 1 } 100% { opacity: .18 } }
-    .vk-bbC, .vk-join, .vk-apiC, .vk-laneC, .vk-lbC, .vk-ldatC { opacity: 0; }
-    .reveal section.present .vk-bbC { animation: vkBB 18s infinite; }
-    @keyframes vkBB { 0%, 36% { opacity: 0 } 40%, 97% { opacity: 1 } 100% { opacity: 0 } }
-    .reveal section.present .vk-join { animation: vkJoin 18s infinite; }
-    @keyframes vkJoin { 0%, 37% { opacity: 0 } 40%, 46% { opacity: 1 } 49%, 100% { opacity: 0 } }
-    .vk-api, .vk-lb { transform-box: fill-box; transform-origin: left center; transform: scaleX(0.657); }
-    .reveal section.present .vk-api { animation: vkApi 18s infinite; }
-    @keyframes vkApi { 0%, 41% { transform: scaleX(0.657) } 48%, 97% { transform: scaleX(1) } 100% { transform: scaleX(0.657) } }
-    .reveal section.present .vk-apiC { animation: vkApiC 18s infinite; }
-    @keyframes vkApiC { 0%, 47% { opacity: 0 } 50%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
-    .reveal section.present .vk-laneC { animation: vkLaneC 18s infinite; }
-    @keyframes vkLaneC { 0%, 50% { opacity: 0 } 52%, 97% { opacity: .55 } 99%, 100% { opacity: 0 } }
-    .reveal section.present .vk-lb { animation: vkLb 18s infinite; }
-    @keyframes vkLb { 0%, 68% { transform: scaleX(0.657) } 74%, 97% { transform: scaleX(1) } 100% { transform: scaleX(0.657) } }
-    .reveal section.present .vk-lbC { animation: vkLbC 18s infinite; }
-    @keyframes vkLbC { 0%, 73% { opacity: 0 } 76%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
-    .reveal section.present .vk-ldatC { animation: vkLdC 18s infinite; }
-    @keyframes vkLdC { 0%, 74% { opacity: 0 } 76%, 97% { opacity: .7 } 99%, 100% { opacity: 0 } }
-    .vk-engAB, .vk-custAB, .vk-custABC, .vk-availAB, .vk-availABC { opacity: 0; }
-    .reveal section.present .vk-engAB { animation: vkEngAB 18s infinite; }
-    .reveal section.present .vk-custAB { animation: vkCustAB 18s infinite; }
-    .reveal section.present .vk-custABC { animation: vkCustABC 18s infinite; }
-    .reveal section.present .vk-availAB { animation: vkAvAB 18s infinite; }
-    .reveal section.present .vk-availABC { animation: vkAvABC 18s infinite; }
-    @keyframes vkEngAB { 0%, 16% { opacity: 1 } 18%, 100% { opacity: 0 } }
-    @keyframes vkCustAB { 0%, 20% { opacity: 0 } 22%, 70% { opacity: 1 } 72%, 100% { opacity: 0 } }
-    @keyframes vkCustABC { 0%, 71% { opacity: 0 } 73%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
-    @keyframes vkAvAB { 0%, 12% { opacity: 0 } 14%, 62% { opacity: 1 } 64%, 100% { opacity: 0 } }
-    @keyframes vkAvABC { 0%, 63% { opacity: 0 } 65%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
-    .vk-engC { opacity: 0; }
-    .reveal section.present .vk-engC { animation: vkEngC 18s infinite; }
-    @keyframes vkEngC { 0%, 50% { opacity: 0 } 52%, 66% { opacity: 1 } 68%, 100% { opacity: 0 } }
-    .reveal section.present .vk-c1 { animation: vkC1 18s infinite; }
-    .reveal section.present .vk-c2 { animation: vkC2 18s infinite; }
-    .reveal section.present .vk-c3 { animation: vkC3 18s infinite; }
-    .reveal section.present .vk-c4 { animation: vkC4 18s infinite; }
-    .reveal section.present .vk-c5 { animation: vkC5 18s infinite; }
-    @keyframes vkC1 { 0%, 19% { opacity: 1 } 21%, 100% { opacity: 0 } }
-    @keyframes vkC2 { 0%, 20% { opacity: 0 } 22%, 35% { opacity: 1 } 37%, 100% { opacity: 0 } }
-    @keyframes vkC3 { 0%, 36% { opacity: 0 } 38%, 49% { opacity: 1 } 51%, 100% { opacity: 0 } }
-    @keyframes vkC4 { 0%, 50% { opacity: 0 } 52%, 67% { opacity: 1 } 69%, 100% { opacity: 0 } }
-    @keyframes vkC5 { 0%, 68% { opacity: 0 } 70%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    .vk-cap { font-size: 16px; font-weight: 600; fill: var(--navy); }
+    .vk-steps circle { fill: #dfe5ee; transition: fill .3s; }
+    /* step 0: control path deploys to A and B */
+    svg.s0 .vk-dot.k, svg.s0 .vk-engAB, svg.s0 .vk-c1 { opacity: 1; }
+    svg.s0 .vk-instAB { opacity: 1; transform: none; transition-delay: 1.4s; }
+    svg.s0 .vk-availAB { opacity: 1; transition-delay: 1.9s; }
+    /* step 1: customers request through the external API (control path) */
+    svg.s1 .vk-dot.q, svg.s1 .vk-custReq, svg.s1 .vk-availAB, svg.s1 .vk-c1b { opacity: 1; }
+    /* step 2: data path to A and B */
+    svg.s2 .vk-dot.u, svg.s2 .vk-custAB, svg.s2 .vk-availAB, svg.s2 .vk-c2 { opacity: 1; }
+    /* step 3: site C joins, the internal API stretches */
+    svg.s3 .vk-dot.u, svg.s3 .vk-custAB, svg.s3 .vk-availAB, svg.s3 .vk-siteC, svg.s3 .vk-bbC, svg.s3 .vk-join, svg.s3 .vk-c3 { opacity: 1; }
+    svg.s3 .vk-apiC { opacity: 1; transition-delay: 1.2s; }
+    /* step 4: control path deploys to C */
+    svg.s4 .vk-dot.u, svg.s4 .vk-custAB, svg.s4 .vk-siteC, svg.s4 .vk-bbC, svg.s4 .vk-apiC,
+    svg.s4 .vk-dot.kc, svg.s4 .vk-engC, svg.s4 .vk-c4 { opacity: 1; }
+    svg.s4 .vk-laneC { opacity: .55; }
+    svg.s4 .vk-instC { opacity: 1; transform: none; transition-delay: 1.4s; }
+    svg.s4 .vk-availABC { opacity: 1; transition-delay: 1.9s; }
+    /* step 5: the load balancer adds C */
+    svg.s5 .vk-dot.u, svg.s5 .vk-siteC, svg.s5 .vk-bbC, svg.s5 .vk-apiC, svg.s5 .vk-instC, svg.s5 .vk-availABC,
+    svg.s5 .vk-custABC, svg.s5 .vk-c5 { opacity: 1; }
+    svg.s5 .vk-laneC { opacity: .55; }
+    svg.s5 .vk-instC { transform: none; }
+    svg.s5 .vk-lbC, svg.s5 .vk-ldatC, svg.s5 .vk-dot.uc { opacity: 1; transition-delay: 1.2s; }
+    svg.s5 .vk-ldatC { opacity: .7; }
+    /* instances on A and B stay once deployed */
+    svg.s1 .vk-instAB, svg.s2 .vk-instAB, svg.s3 .vk-instAB, svg.s4 .vk-instAB, svg.s5 .vk-instAB { opacity: 1; transform: none; }
+    svg.s3 .vk-api, svg.s4 .vk-api, svg.s5 .vk-api { transform: none; }
+    svg.s5 .vk-lb { transform: none; }
+    /* step indicator */
+    svg.s0 .vk-steps circle:nth-child(1), svg.s1 .vk-steps circle:nth-child(2), svg.s2 .vk-steps circle:nth-child(3),
+    svg.s3 .vk-steps circle:nth-child(4), svg.s4 .vk-steps circle:nth-child(5), svg.s5 .vk-steps circle:nth-child(6) { fill: #1f5fae; }
 
     /* respect reduced motion: show the end state, no movement */
     @media (prefers-reduced-motion: reduce) {
@@ -457,7 +456,6 @@
       .q1-ok, .q6-inst, .q6-ready, .q6-v2, .sc-l1, .sc-l2, .sc-l3 { opacity: 1; }
       .talk .b1, .talk .b2, .talk .b3, .rq-c1, .rq-block { opacity: 1; }
       .vi-siteC, .vi-bbC, .vi-laneC, .vi-apiC, .vi-instC, .vi-c5 { opacity: 1; } .vi-api { transform: none; }
-      .vk-siteC, .vk-bbC, .vk-laneC, .vk-apiC, .vk-lbC, .vk-ldatC, .vk-instAB, .vk-instC, .vk-c5 { opacity: 1; } .vk-api, .vk-lb { transform: none; }
     }
   </style>
 </head>
@@ -619,318 +617,317 @@
     </aside>
   </section>
 
-  <!-- 5. QG1 Security -->
+  <!-- 5. QG1 Security + QG2 Reliability -->
   <section>
-    <div class="qg-head"><span class="qg-id">QG1</span><h2>Security</h2><span class="tag built">Built-in · scorecard</span></div>
-    <div class="qg-body">
-      <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="Requests with an identity pass the identity check; a request without one is blocked">
-          <line class="lane" x1="20" y1="170" x2="430" y2="170"/>
-          <text class="lbl" x="300" y="62" text-anchor="middle">Identity check</text>
-          <rect x="292" y="80" width="16" height="180" rx="8" fill="#12324f"/>
-          <rect class="box" x="430" y="100" width="150" height="140" rx="14"/>
-          <text class="lbl" x="505" y="150" text-anchor="middle">Service</text>
-          <g transform="translate(493,170)">
-            <rect x="0" y="10" width="24" height="20" rx="3" fill="#1f5fae"/>
-            <path d="M5 10 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#1f5fae" stroke-width="3"/>
-          </g>
-          <text class="sub" x="505" y="222" text-anchor="middle">data encrypted</text>
-          <g class="q1-pass"><circle cx="30" cy="170" r="17" fill="#1f5fae"/><text class="wht" x="30" y="175" text-anchor="middle">ID</text></g>
-          <g class="q1-block"><circle cx="30" cy="170" r="17" fill="#9aa6b5"/><text class="wht" x="30" y="175" text-anchor="middle">?</text></g>
-          <g class="q1-pass d4"><circle cx="30" cy="170" r="17" fill="#1f5fae"/><text class="wht" x="30" y="175" text-anchor="middle">ID</text></g>
-          <g class="q1-ok"><circle cx="300" cy="292" r="15" fill="#2e7d32"/><text class="wht" x="300" y="297" text-anchor="middle">✓</text></g>
-          <g class="q1-ok d4"><circle cx="300" cy="292" r="15" fill="#2e7d32"/><text class="wht" x="300" y="297" text-anchor="middle">✓</text></g>
-          <g class="q1-no"><circle cx="300" cy="292" r="15" fill="#c62828"/><text class="wht" x="300" y="297" text-anchor="middle">✕</text>
-            <text class="sub" x="322" y="297">no identity: blocked</text></g>
-          <text class="sub" x="20" y="320">Inside or outside the network: every request is checked</text>
-        </svg>
+    <div class="qg-pair">
+      <div class="qg-half">
+      <div class="qg-head"><span class="qg-id">QG1</span><h2>Security</h2><span class="tag built">Built-in · scorecard</span></div>
+      <div class="qg-body">
+        <div class="scene">
+          <svg viewBox="0 0 600 340" role="img" aria-label="Requests with an identity pass the identity check; a request without one is blocked">
+            <line class="lane" x1="20" y1="170" x2="430" y2="170"/>
+            <text class="lbl" x="300" y="62" text-anchor="middle">Identity check</text>
+            <rect x="292" y="80" width="16" height="180" rx="8" fill="#12324f"/>
+            <rect class="box" x="430" y="100" width="150" height="140" rx="14"/>
+            <text class="lbl" x="505" y="150" text-anchor="middle">Service</text>
+            <g transform="translate(493,170)">
+              <rect x="0" y="10" width="24" height="20" rx="3" fill="#1f5fae"/>
+              <path d="M5 10 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#1f5fae" stroke-width="3"/>
+            </g>
+            <text class="sub" x="505" y="222" text-anchor="middle">data encrypted</text>
+            <g class="q1-pass"><circle cx="30" cy="170" r="17" fill="#1f5fae"/><text class="wht" x="30" y="175" text-anchor="middle">ID</text></g>
+            <g class="q1-block"><circle cx="30" cy="170" r="17" fill="#9aa6b5"/><text class="wht" x="30" y="175" text-anchor="middle">?</text></g>
+            <g class="q1-pass d4"><circle cx="30" cy="170" r="17" fill="#1f5fae"/><text class="wht" x="30" y="175" text-anchor="middle">ID</text></g>
+            <g class="q1-ok"><circle cx="300" cy="292" r="15" fill="#2e7d32"/><text class="wht" x="300" y="297" text-anchor="middle">✓</text></g>
+            <g class="q1-ok d4"><circle cx="300" cy="292" r="15" fill="#2e7d32"/><text class="wht" x="300" y="297" text-anchor="middle">✓</text></g>
+            <g class="q1-no"><circle cx="300" cy="292" r="15" fill="#c62828"/><text class="wht" x="300" y="297" text-anchor="middle">✕</text>
+              <text class="sub" x="322" y="297">no identity: blocked</text></g>
+            <text class="sub" x="20" y="320">Inside or outside the network: every request is checked</text>
+          </svg>
+        </div>
+        <div class="qg-text">
+          <p class="statement">Every service protects its data and its access by default, and can account for every action taken on it.</p>
+          <ul>
+            <li><b>QG1.1</b> Zero trust: every call authenticated and authorized</li>
+            <li><b>QG1.2</b> Encrypted in transit and at rest</li>
+            <li><b>QG1.5</b> No secrets in code, images or git</li>
+          </ul>
+          <p class="maps">ISO 25010: Security · AWS: Security · Google: Security, privacy and compliance</p>
+        </div>
       </div>
-      <div class="qg-text">
-        <p class="statement">Every service protects its data and its access by default, and can account for every action taken on it.</p>
-        <ul>
-          <li><b>QG1.1</b> Zero trust: every call authenticated and authorized</li>
-          <li><b>QG1.2</b> Encrypted in transit and at rest</li>
-          <li><b>QG1.5</b> No secrets in code, images or git</li>
-        </ul>
-        <p class="maps">ISO 25010: Security · AWS: Security · Google: Security, privacy and compliance</p>
+      </div>
+      <div class="qg-half">
+      <div class="qg-head"><span class="qg-id">QG2</span><h2>Reliability</h2><span class="tag run">Runtime · SLOs</span></div>
+      <div class="qg-body">
+        <div class="scene">
+          <svg viewBox="0 0 600 340" role="img" aria-label="Traffic flows to three zones; when zone B is lost, traffic moves to zones A and C and the SLO is still met">
+            <line class="lane" x1="96" y1="170" x2="390" y2="75"/>
+            <line class="lane" x1="96" y1="170" x2="390" y2="170"/>
+            <line class="lane" x1="96" y1="170" x2="390" y2="265"/>
+            <circle cx="70" cy="170" r="27" fill="#12324f"/><text class="wht" x="70" y="175" text-anchor="middle">Users</text>
+            <rect class="box" x="390" y="40" width="190" height="70" rx="12"/>
+            <rect class="box q2-zoneb" x="390" y="135" width="190" height="70" rx="12"/>
+            <rect class="box" x="390" y="230" width="190" height="70" rx="12"/>
+            <text class="lbl" x="405" y="80">Zone A</text><text class="lbl" x="405" y="175">Zone B</text><text class="lbl" x="405" y="270">Zone C</text>
+            <g fill="#1f5fae"><circle cx="505" cy="75" r="8"/><circle cx="530" cy="75" r="8"/><circle cx="555" cy="75" r="8"/>
+              <circle cx="505" cy="265" r="8"/><circle cx="530" cy="265" r="8"/><circle cx="555" cy="265" r="8"/></g>
+            <circle class="q2-nodeb" cx="505" cy="170" r="8" fill="#1f5fae"/><circle class="q2-nodeb" cx="530" cy="170" r="8" fill="#1f5fae"/><circle class="q2-nodeb" cx="555" cy="170" r="8" fill="#1f5fae"/>
+            <circle class="dot q2-a" cx="96" cy="170" r="6"/><circle class="dot q2-a dl" cx="96" cy="170" r="6"/>
+            <circle class="dot q2-b" cx="96" cy="170" r="6"/><circle class="dot q2-b dl" cx="96" cy="170" r="6"/>
+            <circle class="dot q2-c" cx="96" cy="170" r="6"/><circle class="dot q2-c dl" cx="96" cy="170" r="6"/>
+            <circle class="dot q2-ax dq" cx="96" cy="170" r="6"/><circle class="dot q2-ax dr" cx="96" cy="170" r="6"/>
+            <circle class="dot q2-cx dq" cx="96" cy="170" r="6"/><circle class="dot q2-cx dr" cx="96" cy="170" r="6"/>
+            <g class="q2-lost"><rect x="425" y="186" width="120" height="24" rx="12" fill="#c62828"/><text class="wht" x="485" y="203" text-anchor="middle">zone lost</text></g>
+            <g class="q2-slo"><rect x="20" y="262" width="250" height="48" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text x="145" y="292" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#2e7d32">SLO met ✓ · no manual step</text></g>
+          </svg>
+        </div>
+        <div class="qg-text">
+          <p class="statement">Every service publishes its SLO and keeps it through the failure of any single component or zone.</p>
+          <ul>
+            <li><b>QG2.1</b> SLOs per operation, from measured data</li>
+            <li><b>QG2.2</b> A failure stays inside its zone, cell or tenant</li>
+            <li><b>QG2.4</b> Restored from backup within RPO and RTO; mistaken deletes recoverable</li>
+            <li><b>QG2.7</b> Owners warned before certificates expire or quorum is lost</li>
+          </ul>
+          <p class="maps">ISO 25010: Reliability, Safety · AWS: Reliability · Google: Reliability</p>
+        </div>
+      </div>
       </div>
     </div>
     <aside class="notes">
-      Network location earns no trust. Security is built into the platform and inherited, not added by each team.
+      QG1: Network location earns no trust. Security is built into the platform and inherited, not added by each team.
+      QG2: Watch zone B fail: traffic moves to A and C automatically and the SLO is still met. QG2 now also holds the former Safety scenarios: blast radius, fail-safe, reversible deletes, early warning.
     </aside>
   </section>
 
-  <!-- 6. QG2 Reliability -->
+  <!-- 6. QG3 Performance + QG4 Operability -->
   <section>
-    <div class="qg-head"><span class="qg-id">QG2</span><h2>Reliability</h2><span class="tag run">Runtime · SLOs</span></div>
-    <div class="qg-body">
-      <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="Traffic flows to three zones; when zone B is lost, traffic moves to zones A and C and the SLO is still met">
-          <line class="lane" x1="96" y1="170" x2="390" y2="75"/>
-          <line class="lane" x1="96" y1="170" x2="390" y2="170"/>
-          <line class="lane" x1="96" y1="170" x2="390" y2="265"/>
-          <circle cx="70" cy="170" r="27" fill="#12324f"/><text class="wht" x="70" y="175" text-anchor="middle">Users</text>
-          <rect class="box" x="390" y="40" width="190" height="70" rx="12"/>
-          <rect class="box q2-zoneb" x="390" y="135" width="190" height="70" rx="12"/>
-          <rect class="box" x="390" y="230" width="190" height="70" rx="12"/>
-          <text class="lbl" x="405" y="80">Zone A</text><text class="lbl" x="405" y="175">Zone B</text><text class="lbl" x="405" y="270">Zone C</text>
-          <g fill="#1f5fae"><circle cx="505" cy="75" r="8"/><circle cx="530" cy="75" r="8"/><circle cx="555" cy="75" r="8"/>
-            <circle cx="505" cy="265" r="8"/><circle cx="530" cy="265" r="8"/><circle cx="555" cy="265" r="8"/></g>
-          <circle class="q2-nodeb" cx="505" cy="170" r="8" fill="#1f5fae"/><circle class="q2-nodeb" cx="530" cy="170" r="8" fill="#1f5fae"/><circle class="q2-nodeb" cx="555" cy="170" r="8" fill="#1f5fae"/>
-          <circle class="dot q2-a" cx="96" cy="170" r="6"/><circle class="dot q2-a dl" cx="96" cy="170" r="6"/>
-          <circle class="dot q2-b" cx="96" cy="170" r="6"/><circle class="dot q2-b dl" cx="96" cy="170" r="6"/>
-          <circle class="dot q2-c" cx="96" cy="170" r="6"/><circle class="dot q2-c dl" cx="96" cy="170" r="6"/>
-          <circle class="dot q2-ax dq" cx="96" cy="170" r="6"/><circle class="dot q2-ax dr" cx="96" cy="170" r="6"/>
-          <circle class="dot q2-cx dq" cx="96" cy="170" r="6"/><circle class="dot q2-cx dr" cx="96" cy="170" r="6"/>
-          <g class="q2-lost"><rect x="425" y="186" width="120" height="24" rx="12" fill="#c62828"/><text class="wht" x="485" y="203" text-anchor="middle">zone lost</text></g>
-          <g class="q2-slo"><rect x="20" y="262" width="250" height="48" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-            <text x="145" y="292" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#2e7d32">SLO met ✓ · no manual step</text></g>
-        </svg>
+    <div class="qg-pair">
+      <div class="qg-half">
+      <div class="qg-head"><span class="qg-id">QG3</span><h2>Performance Efficiency</h2><span class="tag run">Runtime · SLOs</span></div>
+      <div class="qg-body">
+        <div class="scene">
+          <svg viewBox="0 0 600 340" role="img" aria-label="One tenant's load grows until it hits its quota; the other tenants' latency stays within target">
+            <line x1="40" y1="290" x2="300" y2="290" stroke="#9aa6b5" stroke-width="2"/>
+            <line x1="40" y1="120" x2="300" y2="120" stroke="#e5712f" stroke-width="2" stroke-dasharray="6 5"/>
+            <text class="sub" x="40" y="110">quota</text>
+            <rect class="bar q3-a" x="60" y="120" width="56" height="170" rx="6" fill="#1f5fae" style="transform:scaleY(.5)"/>
+            <rect class="bar q3-b" x="142" y="120" width="56" height="170" rx="6" fill="#1f5fae" style="transform:scaleY(.4)"/>
+            <rect class="bar q3-c" x="224" y="120" width="56" height="170" rx="6" fill="#1f5fae" style="transform:scaleY(.5)"/>
+            <text class="sub" x="88" y="312" text-anchor="middle">Tenant A</text><text class="sub" x="170" y="312" text-anchor="middle">Tenant B</text><text class="sub" x="252" y="312" text-anchor="middle">Tenant C</text>
+            <g class="q3-thr"><rect x="112" y="64" width="118" height="26" rx="13" fill="#e5712f"/><text class="wht" x="171" y="82" text-anchor="middle">throttled</text></g>
+            <path d="M355 250 A100 100 0 0 1 405 163.4" fill="none" stroke="#2e7d32" stroke-width="18"/>
+            <path d="M405 163.4 A100 100 0 0 1 505 163.4" fill="none" stroke="#f2a33a" stroke-width="18"/>
+            <path d="M505 163.4 A100 100 0 0 1 555 250" fill="none" stroke="#c62828" stroke-width="18"/>
+            <line class="needle" x1="455" y1="250" x2="455" y2="165" stroke="#12324f" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="455" cy="250" r="9" fill="#12324f"/>
+            <text class="lbl" x="455" y="290" text-anchor="middle">Tenants A and C: p99</text>
+            <text x="455" y="314" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#2e7d32">within target ✓</text>
+          </svg>
+        </div>
+        <div class="qg-text">
+          <p class="statement">Every service delivers predictable, measured performance and is sized to demand. Capacity limits are known before they are reached.</p>
+          <ul>
+            <li><b>QG3.1</b> Data-plane latency within published targets</li>
+            <li><b>QG3.2</b> Each operation (R1–R4) completes in a predictable time</li>
+            <li><b>QG3.3</b> Owners alerted before a capacity limit is reached</li>
+            <li><b>QG3.4</b> One heavy tenant does not slow the others</li>
+          </ul>
+          <p class="maps">ISO 25010: Performance efficiency · AWS: Performance efficiency · Google: Performance optimization</p>
+        </div>
       </div>
-      <div class="qg-text">
-        <p class="statement">Every service publishes its SLO and keeps it through the failure of any single component or zone.</p>
-        <ul>
-          <li><b>QG2.1</b> SLOs per operation, from measured data</li>
-          <li><b>QG2.2</b> A failure stays inside its zone, cell or tenant</li>
-          <li><b>QG2.4</b> Restored from backup within RPO and RTO; mistaken deletes recoverable</li>
-          <li><b>QG2.7</b> Owners warned before certificates expire or quorum is lost</li>
-        </ul>
-        <p class="maps">ISO 25010: Reliability, Safety · AWS: Reliability · Google: Reliability</p>
+      </div>
+      <div class="qg-half">
+      <div class="qg-head"><span class="qg-id">QG4</span><h2>Operability</h2><span class="tag built">Built-in · scorecard</span></div>
+      <div class="qg-body">
+        <div class="scene">
+          <svg viewBox="0 0 600 340" role="img" aria-label="A change flows from git through the pipeline to the cluster; a manual change causes drift, which is reconciled from git">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+            <path class="q4-sync" d="M95 110 C 95 20, 505 20, 505 110" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#ah)"/>
+            <text class="q4-synclbl" x="300" y="40" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#2e7d32">reconcile from git</text>
+            <rect class="box" x="30" y="110" width="130" height="80" rx="12"/><text class="lbl" x="95" y="146" text-anchor="middle">Git</text><text class="sub" x="95" y="166" text-anchor="middle">desired state</text>
+            <rect class="box" x="235" y="110" width="130" height="80" rx="12"/><text class="lbl" x="300" y="155" text-anchor="middle">Pipeline</text>
+            <rect class="q4-cluster" x="440" y="110" width="130" height="80" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text class="lbl" x="505" y="155" text-anchor="middle">Cluster</text>
+            <line x1="162" y1="150" x2="231" y2="150" stroke="#5f6b7a" stroke-width="2" marker-end="url(#ah)"/>
+            <line x1="367" y1="150" x2="436" y2="150" stroke="#5f6b7a" stroke-width="2" marker-end="url(#ah)"/>
+            <circle class="q4-commit" cx="95" cy="205" r="9" fill="#1f5fae"/>
+            <text class="q4-ok" x="505" y="218" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">in sync ✓</text>
+            <text class="q4-drift" x="505" y="218" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#e5712f">drift detected</text>
+            <g class="q4-wrench"><rect x="448" y="236" width="114" height="30" rx="15" fill="#e5712f"/><text class="wht" x="505" y="256" text-anchor="middle">manual change</text></g>
+            <text class="sub" x="30" y="312">Every change goes through git; no production change depends on manual steps</text>
+          </svg>
+        </div>
+        <div class="qg-text">
+          <p class="statement">Every service is operated through automation and can be observed, diagnosed and changed safely and frequently.</p>
+          <ul>
+            <li><b>QG4.1</b> Everything as code: drift detected and alerted</li>
+            <li><b>QG4.2</b> SLO dashboards and alerts for every service</li>
+            <li><b>QG4.3</b> On-call finds the failing component using runbooks</li>
+            <li><b>QG4.4</b> Blameless post-incident reviews, actions tracked</li>
+          </ul>
+          <p class="maps">ISO 25010: Maintainability, Operability · AWS and Google: Operational excellence</p>
+        </div>
+      </div>
       </div>
     </div>
     <aside class="notes">
-      Watch zone B fail: traffic moves to A and C automatically and the SLO is still met.
-      QG2 now also holds the former Safety scenarios: blast radius, fail-safe, reversible deletes, early warning.
+      QG3: Tenant B grows until it hits its quota and is throttled; the gauge shows the other tenants stay within target.
+      QG4: A commit flows to the cluster. Someone changes the cluster by hand: drift is detected and reconciled back from git.
     </aside>
   </section>
 
-  <!-- 7. QG3 Performance -->
+  <!-- 7. QG5 Flexibility + QG6 Consumability -->
   <section>
-    <div class="qg-head"><span class="qg-id">QG3</span><h2>Performance Efficiency</h2><span class="tag run">Runtime · SLOs</span></div>
-    <div class="qg-body">
-      <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="One tenant's load grows until it hits its quota; the other tenants' latency stays within target">
-          <line x1="40" y1="290" x2="300" y2="290" stroke="#9aa6b5" stroke-width="2"/>
-          <line x1="40" y1="120" x2="300" y2="120" stroke="#e5712f" stroke-width="2" stroke-dasharray="6 5"/>
-          <text class="sub" x="40" y="110">quota</text>
-          <rect class="bar q3-a" x="60" y="120" width="56" height="170" rx="6" fill="#1f5fae" style="transform:scaleY(.5)"/>
-          <rect class="bar q3-b" x="142" y="120" width="56" height="170" rx="6" fill="#1f5fae" style="transform:scaleY(.4)"/>
-          <rect class="bar q3-c" x="224" y="120" width="56" height="170" rx="6" fill="#1f5fae" style="transform:scaleY(.5)"/>
-          <text class="sub" x="88" y="312" text-anchor="middle">Tenant A</text><text class="sub" x="170" y="312" text-anchor="middle">Tenant B</text><text class="sub" x="252" y="312" text-anchor="middle">Tenant C</text>
-          <g class="q3-thr"><rect x="112" y="64" width="118" height="26" rx="13" fill="#e5712f"/><text class="wht" x="171" y="82" text-anchor="middle">throttled</text></g>
-          <path d="M355 250 A100 100 0 0 1 405 163.4" fill="none" stroke="#2e7d32" stroke-width="18"/>
-          <path d="M405 163.4 A100 100 0 0 1 505 163.4" fill="none" stroke="#f2a33a" stroke-width="18"/>
-          <path d="M505 163.4 A100 100 0 0 1 555 250" fill="none" stroke="#c62828" stroke-width="18"/>
-          <line class="needle" x1="455" y1="250" x2="455" y2="165" stroke="#12324f" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="455" cy="250" r="9" fill="#12324f"/>
-          <text class="lbl" x="455" y="290" text-anchor="middle">Tenants A and C: p99</text>
-          <text x="455" y="314" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#2e7d32">within target ✓</text>
-        </svg>
+    <div class="qg-pair">
+      <div class="qg-half">
+      <div class="qg-head"><span class="qg-id">QG5</span><h2>Flexibility</h2><span class="tag built">Built-in · scorecard</span></div>
+      <div class="qg-body">
+        <div class="scene">
+          <svg viewBox="0 0 600 340" role="img" aria-label="Consumers talk to a capability contract; the provider behind it is replaced without the consumers noticing">
+            <rect class="box" x="45" y="22" width="140" height="50" rx="10"/><text class="lbl" x="115" y="53" text-anchor="middle">Consumer</text>
+            <rect class="box" x="230" y="22" width="140" height="50" rx="10"/><text class="lbl" x="300" y="53" text-anchor="middle">Consumer</text>
+            <rect class="box" x="415" y="22" width="140" height="50" rx="10"/><text class="lbl" x="485" y="53" text-anchor="middle">Consumer</text>
+            <circle class="dot q5-flow" cx="115" cy="80" r="6"/><circle class="dot q5-flow dl" cx="115" cy="80" r="6"/>
+            <circle class="dot q5-flow" cx="300" cy="80" r="6"/><circle class="dot q5-flow dl" cx="300" cy="80" r="6"/>
+            <circle class="dot q5-flow" cx="485" cy="80" r="6"/><circle class="dot q5-flow dl" cx="485" cy="80" r="6"/>
+            <rect x="30" y="140" width="540" height="44" rx="10" fill="#12324f"/>
+            <text class="wht" x="300" y="167" text-anchor="middle" style="font-size:15px">Capability contract (API, CRD, S3, CSI…)</text>
+            <line x1="300" y1="184" x2="300" y2="226" stroke="#5f6b7a" stroke-width="2"/>
+            <g class="q5-a"><rect x="190" y="226" width="220" height="64" rx="12" fill="#e8f0fb" stroke="#1f5fae" stroke-width="2"/>
+              <text class="lbl" x="300" y="254" text-anchor="middle">Provider A</text><text class="sub" x="300" y="274" text-anchor="middle">hypervisor X</text></g>
+            <g class="q5-b"><rect x="190" y="226" width="220" height="64" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text class="lbl" x="300" y="254" text-anchor="middle">Provider B</text><text class="sub" x="300" y="274" text-anchor="middle">bare metal</text></g>
+            <text x="300" y="322" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">Consumers unchanged ✓</text>
+          </svg>
+        </div>
+        <div class="qg-text">
+          <p class="statement">Every service depends only on the capability it consumes, never on the implementation behind it.</p>
+          <ul>
+            <li><b>QG5.1</b> Replace or exit a provider, seamless to consumers; every provider has an exit plan</li>
+            <li><b>QG5.2</b> Transferability: not bound to one network or site; deployed anywhere from the same pipeline</li>
+          </ul>
+          <p class="maps">ISO 25010: Flexibility · Google: Design for change, Decouple your architecture</p>
+        </div>
       </div>
-      <div class="qg-text">
-        <p class="statement">Every service delivers predictable, measured performance and is sized to demand. Capacity limits are known before they are reached.</p>
-        <ul>
-          <li><b>QG3.1</b> Data-plane latency within published targets</li>
-          <li><b>QG3.2</b> Each operation (R1–R4) completes in a predictable time</li>
-          <li><b>QG3.3</b> Owners alerted before a capacity limit is reached</li>
-          <li><b>QG3.4</b> One heavy tenant does not slow the others</li>
-        </ul>
-        <p class="maps">ISO 25010: Performance efficiency · AWS: Performance efficiency · Google: Performance optimization</p>
+      </div>
+      <div class="qg-half">
+      <div class="qg-head"><span class="qg-id">QG6</span><h2>Consumability</h2><span class="tag built">Built-in · scorecard</span></div>
+      <div class="qg-body">
+        <div class="scene">
+          <svg viewBox="0 0 600 340" role="img" aria-label="A consumer finds a database in the catalog, provisions it and gets a ready instance without a ticket">
+            <rect x="20" y="20" width="290" height="300" rx="14" fill="#fff" stroke="#c7d1de" stroke-width="2"/>
+            <text class="lbl" x="40" y="52">Service catalog</text>
+            <rect class="box" x="38" y="70" width="254" height="56" rx="10"/><text class="lbl" x="52" y="103">Database</text>
+            <rect x="196" y="84" width="84" height="28" rx="14" fill="#1f5fae"/><text class="wht" x="238" y="103" text-anchor="middle">Provision</text>
+            <rect class="box" x="38" y="140" width="254" height="56" rx="10"/><text class="lbl" x="52" y="173">Object storage</text>
+            <rect class="box" x="38" y="210" width="254" height="56" rx="10"/><text class="lbl" x="52" y="243">Virtual machine</text>
+            <text class="sub" x="40" y="298">docs · API reference · examples · SLO</text>
+            <circle class="q6-click" cx="238" cy="98" r="18" fill="#1f5fae"/>
+            <g class="q6-inst"><rect x="340" y="60" width="240" height="120" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <text class="lbl" x="360" y="92">postgres-01</text>
+              <rect x="360" y="110" width="200" height="12" rx="6" fill="#fff"/>
+              <rect class="q6-prog" x="360" y="110" width="200" height="12" rx="6" fill="#2e7d32"/>
+              <text class="q6-ready" x="360" y="156" style="font-size:16px;font-weight:700;fill:#2e7d32">Ready in 4 min · no ticket ✓</text></g>
+            <g class="q6-v2"><rect x="340" y="210" width="240" height="90" rx="14" fill="#fff" stroke="#c7d1de" stroke-width="2"/>
+              <text class="lbl" x="360" y="240">API v2 released</text>
+              <text x="360" y="270" style="font-size:14px;font-weight:700;fill:#2e7d32">v1 consumers keep working ✓</text></g>
+            <path class="q6-cursor" d="M414 312 l0 26 l7 -7 l5 12 l5 -2 l-5 -12 l10 0 z" fill="#12324f" stroke="#fff" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="qg-text">
+          <p class="statement">A consumer can find, understand and use any service without help from the team that runs it.</p>
+          <ul>
+            <li><b>QG6.1</b> Self-service: no tickets for routine operations</li>
+            <li><b>QG6.2</b> Listed in the catalog with docs, API reference, examples and SLO</li>
+            <li><b>QG6.5</b> Invalid requests rejected with a message that says how to fix them</li>
+            <li><b>QG6.6</b> Stable, standard interface: versioned API, no breaking changes</li>
+          </ul>
+          <p class="maps">ISO 25010: Interaction capability, Functional suitability, Compatibility</p>
+        </div>
+      </div>
       </div>
     </div>
     <aside class="notes">
-      Tenant B grows until it hits its quota and is throttled; the gauge shows the other tenants stay within target.
+      QG5: Traffic keeps flowing while the provider behind the contract is swapped. Consumers are not aware of backend changes.
+      QG6: Find it, click provision, use it: no ticket and no meeting. New API versions don't break existing consumers.
     </aside>
   </section>
 
-  <!-- 8. QG4 Operability -->
+  <!-- 8. QG7 Cost Efficiency + QG8 Sustainability -->
   <section>
-    <div class="qg-head"><span class="qg-id">QG4</span><h2>Operability</h2><span class="tag built">Built-in · scorecard</span></div>
-    <div class="qg-body">
-      <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="A change flows from git through the pipeline to the cluster; a manual change causes drift, which is reconciled from git">
-          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
-          <path class="q4-sync" d="M95 110 C 95 20, 505 20, 505 110" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#ah)"/>
-          <text class="q4-synclbl" x="300" y="40" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#2e7d32">reconcile from git</text>
-          <rect class="box" x="30" y="110" width="130" height="80" rx="12"/><text class="lbl" x="95" y="146" text-anchor="middle">Git</text><text class="sub" x="95" y="166" text-anchor="middle">desired state</text>
-          <rect class="box" x="235" y="110" width="130" height="80" rx="12"/><text class="lbl" x="300" y="155" text-anchor="middle">Pipeline</text>
-          <rect class="q4-cluster" x="440" y="110" width="130" height="80" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text class="lbl" x="505" y="155" text-anchor="middle">Cluster</text>
-          <line x1="162" y1="150" x2="231" y2="150" stroke="#5f6b7a" stroke-width="2" marker-end="url(#ah)"/>
-          <line x1="367" y1="150" x2="436" y2="150" stroke="#5f6b7a" stroke-width="2" marker-end="url(#ah)"/>
-          <circle class="q4-commit" cx="95" cy="205" r="9" fill="#1f5fae"/>
-          <text class="q4-ok" x="505" y="218" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">in sync ✓</text>
-          <text class="q4-drift" x="505" y="218" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#e5712f">drift detected</text>
-          <g class="q4-wrench"><rect x="448" y="236" width="114" height="30" rx="15" fill="#e5712f"/><text class="wht" x="505" y="256" text-anchor="middle">manual change</text></g>
-          <text class="sub" x="30" y="312">Every change goes through git; no production change depends on manual steps</text>
-        </svg>
+    <div class="qg-pair">
+      <div class="qg-half">
+      <div class="qg-head"><span class="qg-id">QG7</span><h2>Cost Efficiency</h2><span class="tag built">Built-in · scorecard</span></div>
+      <div class="qg-body">
+        <div class="scene">
+          <svg viewBox="0 0 600 340" role="img" aria-label="Capacity reserved but unused by team A is used by team B, and given back when team A needs it">
+            <text class="lbl" x="30" y="60">Capacity</text>
+            <g fill="#1f5fae"><rect x="30" y="120" width="50" height="64" rx="8"/><rect x="86" y="120" width="50" height="64" rx="8"/><rect x="142" y="120" width="50" height="64" rx="8"/></g>
+            <g fill="#fff" stroke="#1f5fae" stroke-width="2" stroke-dasharray="5 4"><rect x="198" y="120" width="50" height="64" rx="8"/><rect x="254" y="120" width="50" height="64" rx="8"/><rect x="310" y="120" width="50" height="64" rx="8"/></g>
+            <g fill="#fff" stroke="#c7d1de" stroke-width="2"><rect x="366" y="120" width="50" height="64" rx="8"/><rect x="422" y="120" width="50" height="64" rx="8"/><rect x="478" y="120" width="50" height="64" rx="8"/><rect x="534" y="120" width="50" height="64" rx="8"/></g>
+            <rect class="q7-b" x="198" y="120" width="50" height="64" rx="8" fill="#e5712f" stroke="#e5712f" stroke-width="2"/>
+            <rect class="q7-b k5" x="254" y="120" width="50" height="64" rx="8" fill="#e5712f" stroke="#e5712f" stroke-width="2"/>
+            <rect class="q7-b6" x="310" y="120" width="50" height="64" rx="8" fill="#e5712f" stroke="#e5712f" stroke-width="2"/>
+            <g class="q7-a" fill="#1f5fae" stroke="#1f5fae" stroke-width="2"><rect x="198" y="120" width="50" height="64" rx="8"/><rect x="254" y="120" width="50" height="64" rx="8"/></g>
+            <path d="M30 196 h330" stroke="#1f5fae" stroke-width="3"/><text class="sub" x="30" y="216">Team A owns these 6 · tagged: owner, cost center</text>
+            <text class="q7-lbl1" x="198" y="102" style="font-size:14px;font-weight:700;fill:#e5712f">Team B uses unclaimed capacity</text>
+            <text class="q7-lbl2" x="150" y="102" style="font-size:14px;font-weight:700;fill:#1f5fae">Team A needs it back: reclaimed</text>
+            <g transform="translate(30,256)">
+              <rect width="16" height="16" rx="4" fill="#1f5fae"/><text class="sub" x="22" y="13">Team A (owner)</text>
+              <rect x="140" width="16" height="16" rx="4" fill="#e5712f"/><text class="sub" x="162" y="13">Team B (may be reclaimed)</text>
+              <rect x="350" width="16" height="16" rx="4" fill="#fff" stroke="#1f5fae" stroke-dasharray="4 3"/><text class="sub" x="372" y="13">reserved, unused</text>
+            </g>
+            <text class="sub" x="30" y="310">Monthly: usage and cost per service and department, with right-sizing advice</text>
+          </svg>
+        </div>
+        <div class="qg-text">
+          <p class="statement">Every unit of capacity is attributed to an owner, justified by business value and right-sized. Cost is visible to those who create it.</p>
+          <ul>
+            <li><b>QG7.1</b> Every resource tagged with owner, cost center and environment</li>
+            <li><b>QG7.2</b> Opportunism: unclaimed capacity can be used by others until the owner takes it back</li>
+            <li><b>QG7.3</b> Cost visibility: monthly report with right-sizing recommendations</li>
+          </ul>
+          <p class="maps">ISO 25010: Resource utilization · AWS and Google: Cost optimization</p>
+        </div>
       </div>
-      <div class="qg-text">
-        <p class="statement">Every service is operated through automation and can be observed, diagnosed and changed safely and frequently.</p>
-        <ul>
-          <li><b>QG4.1</b> Everything as code: drift detected and alerted</li>
-          <li><b>QG4.2</b> SLO dashboards and alerts for every service</li>
-          <li><b>QG4.3</b> On-call finds the failing component using runbooks</li>
-          <li><b>QG4.4</b> Blameless post-incident reviews, actions tracked</li>
-        </ul>
-        <p class="maps">ISO 25010: Maintainability, Operability · AWS and Google: Operational excellence</p>
+      </div>
+      <div class="qg-half">
+      <div class="qg-head"><span class="qg-id">QG8</span><h2>Sustainability</h2></div>
+      <div class="qg-body">
+        <div class="scene">
+          <svg viewBox="0 0 600 340" role="img" aria-label="Workloads are consolidated onto fewer hosts and the freed hosts are powered down">
+            <rect class="box" x="20" y="70" width="125" height="190" rx="12"/><rect class="box" x="160" y="70" width="125" height="190" rx="12"/>
+            <rect class="box q8-off" x="300" y="70" width="125" height="190" rx="12"/><rect class="box q8-off" x="440" y="70" width="125" height="190" rx="12"/>
+            <text class="lbl" x="82" y="58" text-anchor="middle">Host 1</text><text class="lbl" x="222" y="58" text-anchor="middle">Host 2</text>
+            <text class="lbl" x="362" y="58" text-anchor="middle">Host 3</text><text class="lbl" x="502" y="58" text-anchor="middle">Host 4</text>
+            <g fill="#1f5fae"><rect x="40" y="90" width="85" height="34" rx="6"/><rect x="180" y="90" width="85" height="34" rx="6"/></g>
+            <rect class="q8-m1" x="320" y="90" width="85" height="34" rx="6" fill="#1f5fae"/>
+            <rect class="q8-m2" x="460" y="90" width="85" height="34" rx="6" fill="#1f5fae"/>
+            <rect class="q8-m3" x="320" y="134" width="85" height="34" rx="6" fill="#1f5fae"/>
+            <g class="q8-offlbl"><text x="362" y="170" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#5f6b7a">powered down</text>
+              <text x="502" y="170" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#5f6b7a">powered down</text></g>
+            <text class="sub" x="20" y="300">Same workloads, fewer hosts: utilization up, energy down</text>
+          </svg>
+        </div>
+        <div class="qg-text">
+          <p class="statement">Our energy and hardware footprint goes down as utilization goes up.</p>
+          <ul>
+            <li><b>QG8.1</b> Utilization targets met and reported</li>
+            <li><b>QG8.3</b> Hardware lifecycle: refresh decided on energy as well as cost</li>
+            <li><b>QG8.5</b> All data under a lifecycle policy</li>
+          </ul>
+        </div>
+      </div>
       </div>
     </div>
     <aside class="notes">
-      A commit flows to the cluster. Someone changes the cluster by hand: drift is detected and reconciled back from git.
+      QG7: Reserved but unused capacity is used by another team, who knows it may be taken back at any moment.
+      QG8: QG8 is still being discussed: the proposal is to remove it and move the server life cycle into QG2.
     </aside>
   </section>
 
-  <!-- 9. QG5 Flexibility -->
-  <section>
-    <div class="qg-head"><span class="qg-id">QG5</span><h2>Flexibility</h2><span class="tag built">Built-in · scorecard</span></div>
-    <div class="qg-body">
-      <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="Consumers talk to a capability contract; the provider behind it is replaced without the consumers noticing">
-          <rect class="box" x="45" y="22" width="140" height="50" rx="10"/><text class="lbl" x="115" y="53" text-anchor="middle">Consumer</text>
-          <rect class="box" x="230" y="22" width="140" height="50" rx="10"/><text class="lbl" x="300" y="53" text-anchor="middle">Consumer</text>
-          <rect class="box" x="415" y="22" width="140" height="50" rx="10"/><text class="lbl" x="485" y="53" text-anchor="middle">Consumer</text>
-          <circle class="dot q5-flow" cx="115" cy="80" r="6"/><circle class="dot q5-flow dl" cx="115" cy="80" r="6"/>
-          <circle class="dot q5-flow" cx="300" cy="80" r="6"/><circle class="dot q5-flow dl" cx="300" cy="80" r="6"/>
-          <circle class="dot q5-flow" cx="485" cy="80" r="6"/><circle class="dot q5-flow dl" cx="485" cy="80" r="6"/>
-          <rect x="30" y="140" width="540" height="44" rx="10" fill="#12324f"/>
-          <text class="wht" x="300" y="167" text-anchor="middle" style="font-size:15px">Capability contract (API, CRD, S3, CSI…)</text>
-          <line x1="300" y1="184" x2="300" y2="226" stroke="#5f6b7a" stroke-width="2"/>
-          <g class="q5-a"><rect x="190" y="226" width="220" height="64" rx="12" fill="#e8f0fb" stroke="#1f5fae" stroke-width="2"/>
-            <text class="lbl" x="300" y="254" text-anchor="middle">Provider A</text><text class="sub" x="300" y="274" text-anchor="middle">hypervisor X</text></g>
-          <g class="q5-b"><rect x="190" y="226" width="220" height="64" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-            <text class="lbl" x="300" y="254" text-anchor="middle">Provider B</text><text class="sub" x="300" y="274" text-anchor="middle">bare metal</text></g>
-          <text x="300" y="322" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">Consumers unchanged ✓</text>
-        </svg>
-      </div>
-      <div class="qg-text">
-        <p class="statement">Every service depends only on the capability it consumes, never on the implementation behind it.</p>
-        <ul>
-          <li><b>QG5.1</b> Replace or exit a provider, seamless to consumers; every provider has an exit plan</li>
-          <li><b>QG5.2</b> Transferability: not bound to one network or site; deployed anywhere from the same pipeline</li>
-        </ul>
-        <p class="maps">ISO 25010: Flexibility · Google: Design for change, Decouple your architecture</p>
-      </div>
-    </div>
-    <aside class="notes">
-      Traffic keeps flowing while the provider behind the contract is swapped. Consumers are not aware of backend changes.
-    </aside>
-  </section>
-
-  <!-- 10. QG6 Consumability -->
-  <section>
-    <div class="qg-head"><span class="qg-id">QG6</span><h2>Consumability</h2><span class="tag built">Built-in · scorecard</span></div>
-    <div class="qg-body">
-      <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="A consumer finds a database in the catalog, provisions it and gets a ready instance without a ticket">
-          <rect x="20" y="20" width="290" height="300" rx="14" fill="#fff" stroke="#c7d1de" stroke-width="2"/>
-          <text class="lbl" x="40" y="52">Service catalog</text>
-          <rect class="box" x="38" y="70" width="254" height="56" rx="10"/><text class="lbl" x="52" y="103">Database</text>
-          <rect x="196" y="84" width="84" height="28" rx="14" fill="#1f5fae"/><text class="wht" x="238" y="103" text-anchor="middle">Provision</text>
-          <rect class="box" x="38" y="140" width="254" height="56" rx="10"/><text class="lbl" x="52" y="173">Object storage</text>
-          <rect class="box" x="38" y="210" width="254" height="56" rx="10"/><text class="lbl" x="52" y="243">Virtual machine</text>
-          <text class="sub" x="40" y="298">docs · API reference · examples · SLO</text>
-          <circle class="q6-click" cx="238" cy="98" r="18" fill="#1f5fae"/>
-          <g class="q6-inst"><rect x="340" y="60" width="240" height="120" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-            <text class="lbl" x="360" y="92">postgres-01</text>
-            <rect x="360" y="110" width="200" height="12" rx="6" fill="#fff"/>
-            <rect class="q6-prog" x="360" y="110" width="200" height="12" rx="6" fill="#2e7d32"/>
-            <text class="q6-ready" x="360" y="156" style="font-size:16px;font-weight:700;fill:#2e7d32">Ready in 4 min · no ticket ✓</text></g>
-          <g class="q6-v2"><rect x="340" y="210" width="240" height="90" rx="14" fill="#fff" stroke="#c7d1de" stroke-width="2"/>
-            <text class="lbl" x="360" y="240">API v2 released</text>
-            <text x="360" y="270" style="font-size:14px;font-weight:700;fill:#2e7d32">v1 consumers keep working ✓</text></g>
-          <path class="q6-cursor" d="M414 312 l0 26 l7 -7 l5 12 l5 -2 l-5 -12 l10 0 z" fill="#12324f" stroke="#fff" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <div class="qg-text">
-        <p class="statement">A consumer can find, understand and use any service without help from the team that runs it.</p>
-        <ul>
-          <li><b>QG6.1</b> Self-service: no tickets for routine operations</li>
-          <li><b>QG6.2</b> Listed in the catalog with docs, API reference, examples and SLO</li>
-          <li><b>QG6.5</b> Invalid requests rejected with a message that says how to fix them</li>
-          <li><b>QG6.6</b> Stable, standard interface: versioned API, no breaking changes</li>
-        </ul>
-        <p class="maps">ISO 25010: Interaction capability, Functional suitability, Compatibility</p>
-      </div>
-    </div>
-    <aside class="notes">
-      Find it, click provision, use it: no ticket and no meeting. New API versions don't break existing consumers.
-    </aside>
-  </section>
-
-  <!-- 11. QG7 Cost Efficiency -->
-  <section>
-    <div class="qg-head"><span class="qg-id">QG7</span><h2>Cost Efficiency</h2><span class="tag built">Built-in · scorecard</span></div>
-    <div class="qg-body">
-      <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="Capacity reserved but unused by team A is used by team B, and given back when team A needs it">
-          <text class="lbl" x="30" y="60">Capacity</text>
-          <g fill="#1f5fae"><rect x="30" y="120" width="50" height="64" rx="8"/><rect x="86" y="120" width="50" height="64" rx="8"/><rect x="142" y="120" width="50" height="64" rx="8"/></g>
-          <g fill="#fff" stroke="#1f5fae" stroke-width="2" stroke-dasharray="5 4"><rect x="198" y="120" width="50" height="64" rx="8"/><rect x="254" y="120" width="50" height="64" rx="8"/><rect x="310" y="120" width="50" height="64" rx="8"/></g>
-          <g fill="#fff" stroke="#c7d1de" stroke-width="2"><rect x="366" y="120" width="50" height="64" rx="8"/><rect x="422" y="120" width="50" height="64" rx="8"/><rect x="478" y="120" width="50" height="64" rx="8"/><rect x="534" y="120" width="50" height="64" rx="8"/></g>
-          <rect class="q7-b" x="198" y="120" width="50" height="64" rx="8" fill="#e5712f" stroke="#e5712f" stroke-width="2"/>
-          <rect class="q7-b k5" x="254" y="120" width="50" height="64" rx="8" fill="#e5712f" stroke="#e5712f" stroke-width="2"/>
-          <rect class="q7-b6" x="310" y="120" width="50" height="64" rx="8" fill="#e5712f" stroke="#e5712f" stroke-width="2"/>
-          <g class="q7-a" fill="#1f5fae" stroke="#1f5fae" stroke-width="2"><rect x="198" y="120" width="50" height="64" rx="8"/><rect x="254" y="120" width="50" height="64" rx="8"/></g>
-          <path d="M30 196 h330" stroke="#1f5fae" stroke-width="3"/><text class="sub" x="30" y="216">Team A owns these 6 · tagged: owner, cost center</text>
-          <text class="q7-lbl1" x="198" y="102" style="font-size:14px;font-weight:700;fill:#e5712f">Team B uses unclaimed capacity</text>
-          <text class="q7-lbl2" x="150" y="102" style="font-size:14px;font-weight:700;fill:#1f5fae">Team A needs it back: reclaimed</text>
-          <g transform="translate(30,256)">
-            <rect width="16" height="16" rx="4" fill="#1f5fae"/><text class="sub" x="22" y="13">Team A (owner)</text>
-            <rect x="140" width="16" height="16" rx="4" fill="#e5712f"/><text class="sub" x="162" y="13">Team B (may be reclaimed)</text>
-            <rect x="350" width="16" height="16" rx="4" fill="#fff" stroke="#1f5fae" stroke-dasharray="4 3"/><text class="sub" x="372" y="13">reserved, unused</text>
-          </g>
-          <text class="sub" x="30" y="310">Monthly: usage and cost per service and department, with right-sizing advice</text>
-        </svg>
-      </div>
-      <div class="qg-text">
-        <p class="statement">Every unit of capacity is attributed to an owner, justified by business value and right-sized. Cost is visible to those who create it.</p>
-        <ul>
-          <li><b>QG7.1</b> Every resource tagged with owner, cost center and environment</li>
-          <li><b>QG7.2</b> Opportunism: unclaimed capacity can be used by others until the owner takes it back</li>
-          <li><b>QG7.3</b> Cost visibility: monthly report with right-sizing recommendations</li>
-        </ul>
-        <p class="maps">ISO 25010: Resource utilization · AWS and Google: Cost optimization</p>
-      </div>
-    </div>
-    <aside class="notes">
-      Reserved but unused capacity is used by another team, who knows it may be taken back at any moment.
-    </aside>
-  </section>
-
-  <!-- 12. QG8 Sustainability -->
-  <section>
-    <div class="qg-head"><span class="qg-id">QG8</span><h2>Sustainability</h2></div>
-    <div class="qg-body">
-      <div class="scene">
-        <svg viewBox="0 0 600 340" role="img" aria-label="Workloads are consolidated onto fewer hosts and the freed hosts are powered down">
-          <rect class="box" x="20" y="70" width="125" height="190" rx="12"/><rect class="box" x="160" y="70" width="125" height="190" rx="12"/>
-          <rect class="box q8-off" x="300" y="70" width="125" height="190" rx="12"/><rect class="box q8-off" x="440" y="70" width="125" height="190" rx="12"/>
-          <text class="lbl" x="82" y="58" text-anchor="middle">Host 1</text><text class="lbl" x="222" y="58" text-anchor="middle">Host 2</text>
-          <text class="lbl" x="362" y="58" text-anchor="middle">Host 3</text><text class="lbl" x="502" y="58" text-anchor="middle">Host 4</text>
-          <g fill="#1f5fae"><rect x="40" y="90" width="85" height="34" rx="6"/><rect x="180" y="90" width="85" height="34" rx="6"/></g>
-          <rect class="q8-m1" x="320" y="90" width="85" height="34" rx="6" fill="#1f5fae"/>
-          <rect class="q8-m2" x="460" y="90" width="85" height="34" rx="6" fill="#1f5fae"/>
-          <rect class="q8-m3" x="320" y="134" width="85" height="34" rx="6" fill="#1f5fae"/>
-          <g class="q8-offlbl"><text x="362" y="170" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#5f6b7a">powered down</text>
-            <text x="502" y="170" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#5f6b7a">powered down</text></g>
-          <text class="sub" x="20" y="300">Same workloads, fewer hosts: utilization up, energy down</text>
-        </svg>
-      </div>
-      <div class="qg-text">
-        <p class="statement">Our energy and hardware footprint goes down as utilization goes up.</p>
-        <ul>
-          <li><b>QG8.1</b> Utilization targets met and reported</li>
-          <li><b>QG8.3</b> Hardware lifecycle: refresh decided on energy as well as cost</li>
-          <li><b>QG8.5</b> All data under a lifecycle policy</li>
-        </ul>
-      </div>
-    </div>
-    <aside class="notes">
-      QG8 is still being discussed: the proposal is to remove it and move the server life cycle into QG2.
-    </aside>
-  </section>
-
-  <!-- 13. Into practice -->
+  <!-- 9. Into practice -->
   <section>
     <h2>Putting the framework into practice</h2>
     <ol class="rules steps-top">
@@ -973,19 +970,20 @@
     </aside>
   </section>
 
-  <!-- 14. Vision: internal API (control and data paths) -->
-  <section>
+  <!-- 10. Vision: internal API (control and data paths) -->
+  <section id="vision-slide">
     <h2 style="margin-bottom:0.15em">Our vision: one internal API, every site</h2>
     <p style="font-size:0.7em;color:var(--navy);margin:0 auto 0.3em;width:94%;line-height:1.3">Engineers deploy their services through one internal API that works the same in every site,
       and expose them to customers through an external API.</p>
     <div class="vk-scene">
-      <svg viewBox="0 0 1160 500" role="img" aria-label="Control path: engineers deploy the services, which use the internal API of each site. Data path: customers reach the service instances directly through DNS and the load balancer. Site C joins, the internal API and the load balancer extend to it">
+      <svg class="s0" viewBox="0 0 1160 500" role="img" aria-label="Control path: engineers deploy the services, which use the internal API of each site, and customers request instances through the external API. Data path: customers reach the service instances directly through DNS and the load balancer. Site C joins, the internal API and the load balancer extend to it">
         <!-- legend -->
         <line x1="950" y1="64" x2="990" y2="64" stroke="#d32f2f" stroke-width="3" stroke-dasharray="7 5"/><text class="sub" x="998" y="68" style="font-weight:600;fill:#d32f2f">control path: create, change</text>
         <line x1="950" y1="88" x2="990" y2="88" stroke="#1f5fae" stroke-width="4"/><text class="sub" x="998" y="92" style="font-weight:600;fill:#1f5fae">data path: use</text>
         <!-- control lanes (dashed) -->
         <path class="vk-ctl" d="M1040 212 L960 104 L585 104 L585 128 M730 104 L730 128 M585 162 L585 220 L340 316 M585 220 L580 316 M730 162 L660 220 L340 316 M660 220 L580 316" fill="none"/>
         <path class="vk-ctl vk-laneC" d="M585 220 L820 316 M660 220 L820 316" fill="none"/>
+        <path class="vk-ctl" d="M136 160 L230 74 M585 96 L585 128 M730 96 L730 128" fill="none"/>
         <!-- data lanes (solid) -->
         <path class="vk-dat" d="M136 206 L230 283 M340 300 L340 316 M580 300 L580 316" fill="none"/>
         <path class="vk-dat vk-ldatC" d="M820 300 L820 316" fill="none"/>
@@ -995,6 +993,7 @@
         <text class="sub" x="240" y="472" style="fill:#e5484d;font-weight:600">network backbone</text>
         <!-- customers -->
         <circle cx="100" cy="183" r="44" fill="#12324f"/><text class="wht" x="100" y="188" text-anchor="middle">Customers</text>
+        <g class="vk-custReq"><rect x="4" y="244" width="160" height="44" rx="10" fill="#fff" stroke="#d32f2f" stroke-width="2"/><text x="84" y="262" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#d32f2f">requesting a VM</text><text x="84" y="279" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#d32f2f">or a database</text></g>
         <g class="vk-engAB"><rect x="992" y="134" width="164" height="44" rx="10" fill="#fff" stroke="#d32f2f" stroke-width="2"/><text x="1074.0" y="152" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#d32f2f">deploying service</text><text x="1074.0" y="169" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#d32f2f">offerings to sites A, B</text></g>
         <g class="vk-custAB"><rect x="4" y="244" width="160" height="44" rx="10" fill="#fff" stroke="#1f5fae" stroke-width="2"/><text x="84" y="262" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1f5fae">consuming services</text><text x="84" y="279" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1f5fae">from sites A, B</text></g>
         <g class="vk-custABC"><rect x="4" y="244" width="160" height="44" rx="10" fill="#fff" stroke="#1f5fae" stroke-width="2"/><text x="84" y="262" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1f5fae">consuming services</text><text x="84" y="279" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1f5fae">from sites A, B, C</text></g>
@@ -1053,18 +1052,25 @@
         <circle class="vk-dot k vk-dA d3" cx="0" cy="0" r="6"/><circle class="vk-dot k vk-dB" cx="0" cy="0" r="6"/>
         <circle class="vk-dot kc vk-cV" cx="0" cy="0" r="6"/><circle class="vk-dot kc vk-cD d2" cx="0" cy="0" r="6"/>
         <circle class="vk-dot kc vk-vC" cx="0" cy="0" r="6"/><circle class="vk-dot kc vk-dC d2" cx="0" cy="0" r="6"/>
+        <!-- customer requests on the control path (red) -->
+        <circle class="vk-dot q vk-qV" cx="0" cy="0" r="6"/><circle class="vk-dot q vk-qD d2" cx="0" cy="0" r="6"/>
         <!-- data requests (indigo) -->
         <circle class="vk-dot u vk-uA" cx="0" cy="0" r="6"/><circle class="vk-dot u vk-uB d2" cx="0" cy="0" r="6"/><circle class="vk-dot u vk-uA d3" cx="0" cy="0" r="6"/>
         <circle class="vk-dot uc vk-uC d2" cx="0" cy="0" r="6"/>
+        <!-- step indicator -->
+        <g class="vk-steps"><circle cx="1060" cy="488" r="5"/><circle cx="1076" cy="488" r="5"/><circle cx="1092" cy="488" r="5"/><circle cx="1108" cy="488" r="5"/><circle cx="1124" cy="488" r="5"/><circle cx="1140" cy="488" r="5"/></g>
         <!-- captions -->
         <text class="vk-cap vk-c1" x="680" y="494" text-anchor="middle">Control path: the services deploy to sites A and B through the internal API</text>
+        <text class="vk-cap vk-c1b" x="680" y="494" text-anchor="middle">Control path: customers request a VM or a database through the external API</text>
         <text class="vk-cap vk-c2" x="680" y="494" text-anchor="middle">Data path: customers use them through DNS and the load balancer, straight to the sites</text>
         <text class="vk-cap vk-c3" x="680" y="494" text-anchor="middle">Site C joins the network, and the internal API stretches to it with the same contract</text>
         <text class="vk-cap vk-c4" x="680" y="494" text-anchor="middle">Control path: the services deploy to site C through the same API</text>
         <text class="vk-cap vk-c5" x="680" y="494" text-anchor="middle">The load balancer adds site C, and customers are served there too</text>
       </svg>
     </div>
+    <span class="fragment vk-driver"></span><span class="fragment vk-driver"></span><span class="fragment vk-driver"></span><span class="fragment vk-driver"></span><span class="fragment vk-driver"></span>
     <aside class="notes">
+      Press → for each step (6 steps).
       Two paths, as in Google's Borg. The control path creates and changes things: engineers deploy and change their services,
       and each service's controller calls the internal API of each site (Borg: jobs are submitted by RPC to the Borgmaster of a cell).
       The data path is where customers use the service: DNS and the load balancer send them straight to the instances
@@ -1073,7 +1079,7 @@
     </aside>
   </section>
 
-  <!-- 14b. Vision: internal API, single path (hidden backup; remove data-visibility to show) -->
+  <!-- 10b. Vision: internal API, single path (hidden backup; remove data-visibility to show) -->
   <section data-visibility="hidden">
     <h2 style="margin-bottom:0.15em">Our vision: one internal API, every site</h2>
     <p style="font-size:0.7em;color:var(--navy);margin:0 auto 0.3em;width:94%;line-height:1.3">Engineers deploy their services through one internal API that works the same in every site,
@@ -1149,7 +1155,7 @@
     </aside>
   </section>
 
-  <!-- 15. Vision: one map -->
+  <!-- 11. Vision: one map -->
   <section>
     <h2 style="margin-bottom:0.2em">Our vision: every service on one map</h2>
     <p style="font-size:0.85em;color:var(--navy);margin:0 auto 0.4em;width:94%;line-height:1.3">Every service is recorded and tracked in one place, so we always know where each one stands
@@ -1190,6 +1196,14 @@
       svg.classList.remove('talking'); void svg.getBoundingClientRect();
       if (Reveal.getCurrentSlide() === slide) svg.classList.add('talking');
     }
+    ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(e => Reveal.on(e, update));
+  })();
+  // Vision slide: each → moves the illustration one step (svg class s0..s4)
+  (function () {
+    const slide = document.getElementById('vision-slide');
+    if (!slide) return;
+    const svg = slide.querySelector('.vk-scene svg');
+    function update() { svg.setAttribute('class', 's' + slide.querySelectorAll('.vk-driver.visible').length); }
     ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(e => Reveal.on(e, update));
   })();
   Reveal.initialize({
